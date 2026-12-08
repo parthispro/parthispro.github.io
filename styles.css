@@ -26,5 +26,10 @@ ul.list>li:first-child{border-top:1px solid var(--border)}
 .entry-title{margin:0;font-weight:600}
 .entry-meta{margin:.2rem 0 0;font-size:.875rem;color:var(--muted)}
 .status{color:var(--accent)}
+.table-wrap{overflow-x:auto;margin:.75rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{padding:.45rem .6rem;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600}
+th.num,td.num{text-align:right;white-space:nowrap}
 footer{padding:1.5rem 0;border-top:1px solid var(--border);color:var(--muted);font-size:.875rem}
 @media(max-width:30rem){dl{grid-template-columns:1fr}dt{margin-top:.5rem}}
