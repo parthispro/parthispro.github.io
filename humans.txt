@@ -1,0 +1,21 @@
+/* TEAM */
+  Name: Parth Gambhir
+  Role: Cybersecurity researcher & B.Tech CSE undergraduate
+  Location: East Delhi, India
+  Team: H3ap (H3AP0VERFLOW on LinkedIn)
+  Contact: pgx2201@proton.me
+  GitHub: https://github.com/parthispro
+  LinkedIn: https://www.linkedin.com/in/parth-gx
+
+/* SITE */
+  Domain: https://pgxlab.xyz
+  Language: English
+  Doctype: HTML5
+  Styling: Hand-written CSS
+  Scripting: Tiny vanilla JS (footer pop + falling sakura petals + self-hosted H3ap Webring)
+  Webring: The H3ap Webring — https://pgxlab.xyz/webring/
+  Memorial: https://pgxlab.xyz/areeb/ (in memory of Areeb Sidiqqui)
+  CMS: none
+  Build step: none
+  Trackers: none
+  External requests: none

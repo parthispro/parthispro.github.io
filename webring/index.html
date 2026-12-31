@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The H3ap Webring</title>
+  <meta name="description" content="Members of The H3ap Webring.">
+  <style>
+    :root { --bg: #0b0f0c; --text: #c8f7c5; --muted: #7fa87d; --accent: #5dff7a; --line: #1f3324; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    h1 { color: var(--accent); margin: 0 0 .25rem; font-size: 1.8rem; }
+    p { color: var(--muted); }
+    ol { list-style: none; padding: 0; margin: 2rem 0; counter-reset: node; border-top: 1px solid var(--line); }
+    li { counter-increment: node; border-bottom: 1px solid var(--line); }
+    li a { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: .8rem .25rem; color: var(--text); text-decoration: none; }
+    li a::before { content: "0x0" counter(node); color: var(--muted); }
+    li a:hover, li a:focus-visible { background: var(--line); }
+    img { image-rendering: pixelated; }
+    .name { display: none; }
+    .domain { margin-left: auto; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The H3ap Webring</h1>
+    <p>A ring of personal sites. Pick one, or follow prev / next from any member's footer.</p>
+    <ol id="members"></ol>
+    <noscript><p>Enable JavaScript to see the member list.</p></noscript>
+  </main>
+  <script src="members.js"></script>
+  <script>
+    var list = document.getElementById("members");
+    MEMBERS.forEach(function (m) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "https://" + m.domain + "/";
+      var img = document.createElement("img");
+      img.src = "badges/" + m.badge;
+      img.alt = "";
+      img.width = 176;
+      img.height = 62;
+      a.appendChild(img);
+      [["name", m.name], ["domain", m.domain]].forEach(function (part) {
+        var span = document.createElement("span");
+        span.className = part[0];
+        span.textContent = part[1];
+        a.appendChild(span);
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>writeups // PGXLAB — Parth Gambhir</title>
+<meta name="description" content="Technical vulnerability disclosures and security writeups by Parth Gambhir — pgxlab.xyz/writeup/.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-group">PGXLAB // WRITEUPS &nbsp;✦&nbsp; RESPONSIBLE DISCLOSURE &nbsp;✦&nbsp; BROKEN ACCESS CONTROL &nbsp;✦&nbsp; IOT / EMBEDDED &nbsp;✦&nbsp; PATCHED &amp; PUBLISHED &nbsp;✦&nbsp;</span>
+    <span class="ticker-group">PGXLAB // WRITEUPS &nbsp;✦&nbsp; RESPONSIBLE DISCLOSURE &nbsp;✦&nbsp; BROKEN ACCESS CONTROL &nbsp;✦&nbsp; IOT / EMBEDDED &nbsp;✦&nbsp; PATCHED &amp; PUBLISHED &nbsp;✦&nbsp;</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="PGXLAB — home">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="44" height="44">
+      <span class="brand-text"><strong>PGXLAB</strong><small>Parth Gambhir</small></span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="/" data-n="01">whoami</a></li>
+        <li><a href="/projects/" data-n="02">projects</a></li>
+        <li><a href="/writeup/" aria-current="page" data-n="03">writeup</a></li>
+        <li><a class="ext" href="https://drive.google.com/file/d/1He-6WdiJnLaRIYStXpKo4rPoQ5F9SJ_7/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-n="04">resume</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> index // vulnerability disclosures</p>
+    <h1 class="page-title">Writeups<span class="red">.</span></h1>
+    <p class="page-sub">Technical vulnerability disclosures, newest first. Published under <strong>pgxlab.xyz/writeup/</strong> with patch notes linked in each repository.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="index-title">
+    <div class="sec-head">
+      <span class="sec-num">01—02</span>
+      <h2 class="sec-title" id="index-title">Index</h2>
+      <span class="sec-meta">// 2 entries</span>
+    </div>
+
+    <ol class="cards">
+      <li class="card">
+        <span class="card-index" aria-hidden="true">01</span>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">2026</span>
+            <span class="tag">Broken access control</span>
+            <span class="tag tag-red">Disclosed</span>
+          </div>
+          <h3 class="card-title"><a href="https://github.com/parthispro/CBSE-Revaluation-payment-portal-patch" rel="noopener noreferrer">CBSE Re-evaluation Portal — IDOR</a></h3>
+          <p class="card-desc">Insecure direct object reference in the CBSE re-evaluation payment portal. Disclosure and patch details live in the repository.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="https://github.com/parthispro/CBSE-Revaluation-payment-portal-patch" rel="noopener noreferrer">Read disclosure <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">02</span>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">2026</span>
+            <span class="tag">IoT / embedded</span>
+            <span class="tag tag-paper">Patched</span>
+          </div>
+          <h3 class="card-title"><a href="https://github.com/parthispro/Bat-Bms-vulnerability-analysis" rel="noopener noreferrer">Bat BMS — Remote Access &amp; Shutdown</a></h3>
+          <p class="card-desc">Remote access and shutdown vulnerability analysis for an embedded battery management system. Patched and published in the repository.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="https://github.com/parthispro/Bat-Bms-vulnerability-analysis" rel="noopener noreferrer">Read analysis <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="note">Long-form writeups mirror to <code>pgxlab.xyz/writeup/&lt;slug&gt;/</code> as they are published. Until then, each entry links straight to its disclosure repository.</p>
+    <div class="pending-slot">
+      <span class="pending-plus" aria-hidden="true">+</span>
+      <div>
+        <h3>More writeups on the way</h3>
+        <p>New disclosures and the <strong>CTF-Writeups</strong> archive will be added here as they are published.</p>
+      </div>
+    </div>
+    <!-- TODO: add https://github.com/parthispro/CTF-Writeups when it is ready to be listed. -->
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand">PGXLAB<span>.</span></p>
+      <div class="foot-meta">
+        <p class="foot-copy">&ldquo;A long way to go.&rdquo; &mdash; Parth Gambhir</p>
+      </div>
+    </div>
+    <div class="foot-side">
+      <ul class="foot-nav" aria-label="Footer">
+        <li><a href="/">whoami</a></li>
+        <li><a href="/projects/">projects</a></li>
+        <li><a href="/writeup/">writeup</a></li>
+        <li><a href="https://github.com/parthispro" rel="me noopener noreferrer">github</a></li>
+      </ul>
+      <a class="memorial-btn" href="/areeb/" aria-label="In memory of Areeb Sidiqqui">
+        <img src="/assets/areeb-tombstone.png" alt="" width="25" height="30">
+        <span class="memorial-tip" role="tooltip">in memory of</span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap foot-ring">
+    <div class="h3ap-ring">
+      <div class="h3ap-heading">Cool people &amp; cool stuff <b>// H3ap Webring</b></div>
+      <div class="h3ap-strip"></div>
+      <nav class="h3ap-nav" aria-label="The H3ap Webring">
+        <a href="/webring/go.html?from=pgxlab.xyz&amp;to=prev">&larr; Previous</a>
+        <a href="/webring/">The H3ap Webring</a>
+        <a href="/webring/go.html?from=pgxlab.xyz&amp;to=next">Next &rarr;</a>
+      </nav>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">PGXLAB</p>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/webring/ring.js" defer></script>
+</body>
+</html>

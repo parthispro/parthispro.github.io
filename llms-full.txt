@@ -1,0 +1,214 @@
+# PGXLAB — Parth Gambhir
+# Full plain-text site content for LLM / AI-agent ingestion.
+# Source: https://pgxlab.xyz/
+# Last updated: 2026-12-31
+
+================================================================================
+IDENTITY
+================================================================================
+
+Name: Parth Gambhir
+Role: Cybersecurity researcher & B.Tech CSE undergraduate
+Location: East Delhi, India
+Team: H3ap (H3AP0VERFLOW on LinkedIn)
+Languages: English, Hindi, Punjabi (Multani), Urdu, Sanskrit (Elementary)
+Focus areas:
+  - Application security
+  - Network & protocol analysis
+  - IoT / BLE audit
+  - AI security
+
+Bio:
+I audit safety-critical hardware and large-scale public platforms, then disclose
+findings responsibly. My focus is securing autonomous systems, tracing
+authentication and authorization logic in deployed software, analyzing network
+protocols, and wrapping deep-learning models in defensible protocols. I lead
+H3ap (H3AP0VERFLOW) in global Capture The Flag events and maintain open-source
+security tooling.
+
+================================================================================
+CONTACT
+================================================================================
+
+Email:    pgx2201@proton.me
+GitHub:   https://github.com/parthispro
+LinkedIn: https://www.linkedin.com/in/parth-gx
+Resume:   https://drive.google.com/file/d/1He-6WdiJnLaRIYStXpKo4rPoQ5F9SJ_7/view?usp=sharing
+
+================================================================================
+CTF RESULTS — 2026 SEASON (AUG–DEC 2026)
+================================================================================
+
+CTFtime 2026 overall rating place: #425 with 205.026 pts
+Country place: #48 (India)
+Season: Aug–Dec 2026
+Events played: 12
+
+Rank | Event                                               | CTF points | Rating
+#2   | idktheCTF 2026 [$40,000 in prizes!]                  | 36392.00   | 0.000*
+#89  | BackdoorCTF 2026                                     | 7879.00    | 52.956
+#152 | niteCTF 2026                                         | 1107.00    | 16.172
+#49  | L3m0n CTF 2026 (Quals)                               | 7415.00    | 13.983
+#324 | RSTCON 2026 CTF                                      | 20.00      | 0.205
+#3   | cruXipher 2026 — ATMoS '26, BITS Hyderabad           | 2436.00    | 33.107
+#256 | Securinets CTF Quals 2026                            | 379.00     | 3.760
+#58  | H7CTF 2026 Quals                                     | 7045.00    | 20.282
+#2   | LUN4R CTF Quals                                      | 3149.00    | 36.570
+#40  | PwnSec CTF 2026                                      | 3100.00    | 14.381
+#172 | TFC CTF 2026                                         | 957.00     | 8.527
+#75  | z0d1ak CTF Qualifiers                                | 2070.00    | 5.289
+
+* Rating shown as listed on CTFtime.
+
+================================================================================
+CERTIFICATIONS
+================================================================================
+
+Certifications are being added. Security certifications and credentials will be
+listed at https://pgxlab.xyz/ as they are earned and verified.
+
+================================================================================
+PROJECTS — https://pgxlab.xyz/projects/
+================================================================================
+
+1. A.R.I.A — Accessibility Routing Intelligent Administration
+   Tags: FastAPI, Accessibility, WCAG-compliant, AI
+   AI-powered accessibility copilot for the 2026 FIFA World Cup — custom
+   wheelchair-accessible routes, sensory room locations and live gate
+   congestion updates.
+   Source: https://github.com/parthispro/A.R.I.A-Accessibility-Routing-Intelligent-Administration-FIFA-World-Cup-2026
+   Live:   https://a-r-i-a-accessibility-routing.onrender.com/
+
+2. Breathe-Better
+   Tags: Python, Air quality, API, Render
+   Urban air-quality assistant — real-time CPCB AQI, pollutant breakdowns,
+   age-specific health guidance and atmospheric dispersion metrics for any city.
+   Source: https://github.com/parthispro/Breathe-Better
+   Live:   https://breathe-better-ylbb.onrender.com/
+
+3. Auto-Doc Engine
+   Tags: Python, LLM, CTF tooling, Open source
+   Clinical CTF writeup synthesis from raw terminal telemetry — ingests GDB,
+   Burp, nmap and OSINT logs and turns them into Markdown, HTML or PDF writeups.
+   Source: https://github.com/parthispro/Auto-Doc-Engine
+
+4. AI-Driven Scam Pattern Recognition — IIT Delhi
+   Tags: Rust, Python, AI / ML, Hackathon
+   Sub-350ms real-time UPI fraud interception via strict sequential gating.
+   IIT Delhi Hackathon submission, 2026.
+   Source: https://github.com/parthispro/AI-Driven-Scam-Pattern-Recognition-IIT-D
+
+5. Mechanics-Simulator
+   Tags: HTML, Physics, Simulation
+   Inclined-plane physics simulator — adjust angle, mass and friction
+   coefficients to explore the critical-angle slide condition.
+   Source: https://github.com/parthispro/Mechanics-Simulator
+   Live:   https://parthispro.github.io/Mechanics-Simulator/
+
+6. OPENCV-Fire-Detection-Model
+   Tags: Python, OpenCV, Computer vision
+   Python · OpenCV · real-time fire detection via color and motion analysis,
+   built for automated surveillance and safety.
+   Source: https://github.com/parthispro/OPENCV-Fire-Detection-Model
+
+7. old-win-games
+   Tags: TypeScript, Web, Retro
+   An attempt to bring old Windows games back to the browser — classic games,
+   rebuilt for the web.
+   Source: https://github.com/parthispro/old-win-games
+   Live:   https://parthispro.github.io/old-win-games/
+
+8. CPU-Process-Scheduling-Simulator
+   Tags: C, Systems, Simulator
+   Self-coded CPU scheduler in C — my first systems project, shipped for
+   Windows and Linux (Wine).
+   Source: https://github.com/parthispro/CPU-Process-Scheduling-Simulator
+
+9. Secret-Santa-Shi
+   Tags: JavaScript, Web app, Experiment
+   A Secret Santa game built as an experiment in a new back-end and design model.
+   Source: https://github.com/parthispro/Secret-Santa-Shi
+
+10. SIH-26160
+    Tags: Hackathon, SIH 2026, Repo soon
+    SIH 2026 project — repository is not public yet.
+
+11. EDSV — Encrypted Deduplicated Secure Vault
+    Tags: Security, Encryption, Deduplication, Private · WIP
+    Encrypted, deduplicated secure vault — currently private and in progress.
+
+================================================================================
+WRITEUPS — https://pgxlab.xyz/writeup/
+================================================================================
+
+1. CBSE Re-evaluation Portal — IDOR
+   Year: 2026 · Category: Broken access control · Status: Disclosed
+   Insecure direct object reference in the CBSE re-evaluation payment portal.
+   Disclosure and patch details live in the repository.
+   Source: https://github.com/parthispro/CBSE-Revaluation-payment-portal-patch
+
+2. Bat BMS — Remote Access & Shutdown
+   Year: 2026 · Category: IoT / embedded · Status: Patched
+   Remote access and shutdown vulnerability analysis for an embedded battery
+   management system. Patched and published in the repository.
+   Source: https://github.com/parthispro/Bat-Bms-vulnerability-analysis
+
+Upcoming: More writeups and the CTF-Writeups archive are being added.
+(https://github.com/parthispro/CTF-Writeups)
+
+================================================================================
+IN MEMORY OF AREEB
+================================================================================
+
+https://pgxlab.xyz/areeb/
+
+A personal memorial page for Areeb Sidiqqui, a friend and developer who passed
+away in 2026. The page uses a pixel-art meadow and cherry tree as its backdrop
+and carries a single seated figure on the hill. Every page footer includes a
+small tombstone button; on hover it reads "in memory of" and it links here.
+
+Tribute:
+My way of paying respect to my late friend Areeb Sidiqqui. He passed away in
+2026 — it was a very bad year. One of the very few people who got me & was
+actually a developer in 1st year. This is just my way of preserving his memory
+in a digital format.
+
+— Love, Your friend Parth
+
+================================================================================
+H3AP WEBRING
+================================================================================
+
+The site footer carries the self-hosted H3ap Webring strip, a ring of personal
+sites by friends. Member index: https://pgxlab.xyz/webring/
+
+0x01 aaadarsh1337 — https://aaadarsh1337.xyz/
+0x02 lightningf4st — https://lightningf4st.xyz/
+0x03 nomnomm — https://harshitc.me/
+0x04 r1sh1 — https://r1sh1.xyz/
+0x05 Kuro — https://shadowkuro69.xyz/
+0x06 Pgx (this site) — https://pgxlab.xyz/
+0x07 HexDump0 — https://hexdump0.pw/
+
+================================================================================
+SITE MAP & MACHINE-READABLE FILES
+================================================================================
+
+Home:      https://pgxlab.xyz/
+Projects:  https://pgxlab.xyz/projects/
+Writeups:  https://pgxlab.xyz/writeup/
+Memorial:  https://pgxlab.xyz/areeb/
+Sitemap:   https://pgxlab.xyz/sitemap.xml
+Robots:    https://pgxlab.xyz/robots.txt
+LLM index: https://pgxlab.xyz/llms.txt
+Human txt: https://pgxlab.xyz/humans.txt
+Security:  https://pgxlab.xyz/.well-known/security.txt
+Webring:   https://pgxlab.xyz/webring/
+
+================================================================================
+MACHINE POLICY
+================================================================================
+
+Crawling, indexing and retrieval by search engines and AI/LLM agents are
+permitted. The site has no trackers and makes no external requests when loaded.
+Contact: pgx2201@proton.me

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The H3ap Webring: redirecting</title>
+  <style>body { background: #0b0f0c; color: #c8f7c5; font-family: monospace; padding: 2rem; } a { color: #5dff7a; }</style>
+</head>
+<body>
+  <p>Hopping through the ring... <a href="./">See all members</a></p>
+  <script src="members.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var from = (params.get("from") || "").toLowerCase().replace(/^www\./, "");
+      var step = { next: 1, prev: -1 }[params.get("to")];
+      var i = MEMBERS.findIndex(function (m) { return m.domain === from; });
+
+      // Unknown site or bad direction: show the member list instead.
+      if (i === -1 || !step) return location.replace("./");
+
+      var target = MEMBERS[(i + step + MEMBERS.length) % MEMBERS.length];
+      // replace() keeps this page out of history, so Back works normally.
+      location.replace("https://" + target.domain + "/");
+    })();
+  </script>
+</body>
+</html>
