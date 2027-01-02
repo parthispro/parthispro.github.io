@@ -1149,11 +1149,45 @@ body.areeb-page{
   background:#a9d9ec;
   color:var(--ink);
 }
-body.areeb-page::before{
-  z-index:0;
-  background:#a9d9ec url("/assets/areeb-hill.webp") center bottom / cover no-repeat;
-}
+body.areeb-page::before{content:none}
 body.areeb-page::after{content:none}
+.areeb-scene{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  background:#a9d9ec;
+  pointer-events:none;
+}
+/* Cover-sized 16:9 frame, anchored center-bottom, so the memorial icon can
+   be placed in the artwork's own coordinates and stays on the hill at every
+   viewport aspect ratio (phone, tablet, laptop, TV). */
+.areeb-frame{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:max(100vw,calc(100vh * 1.7777778));
+  width:max(100vw,calc(100dvh * 1.7777778));
+  height:max(100vh,calc(100vw * .5625));
+  height:max(100dvh,calc(100vw * .5625));
+  transform:translateX(-50%);
+}
+.areeb-hill{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.areeb-guy{
+  position:absolute;
+  left:57%;
+  bottom:30.5%;
+  z-index:2;
+  width:auto;
+  height:12%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  filter:drop-shadow(0 5px 7px rgba(8,8,10,.38));
+}
 .areeb-stage{
   position:relative;
   z-index:1;
@@ -1217,16 +1251,6 @@ body.areeb-page::after{content:none}
   letter-spacing:.02em;
   color:#8f111e;
 }
-.areeb-guy{
-  position:absolute;
-  left:61%;
-  bottom:35%;
-  z-index:2;
-  width:auto;
-  height:clamp(5.4rem,12.5vh,7.4rem);
-  pointer-events:none;
-  filter:drop-shadow(0 5px 7px rgba(8,8,10,.38));
-}
 .areeb-foot{
   margin-top:auto;
   padding-top:1rem;
@@ -1241,11 +1265,9 @@ body.areeb-page::after{content:none}
     margin:clamp(.9rem,3vh,1.6rem) 0 0;
     box-shadow:5px 5px 0 rgba(8,8,10,.5);
   }
-  .areeb-guy{left:67%;bottom:28%;height:clamp(4.6rem,11vh,6.2rem)}
   .areeb-tag{display:none}
 }
 @media(max-width:30rem){
-  .areeb-guy{left:70%;bottom:25%;height:4.4rem}
   .areeb-name{font-size:clamp(1.85rem,11vw,2.5rem)}
 }
 
