@@ -60,7 +60,7 @@ python3 -m http.server 8000
 ## Deploy
 
 Hosted on GitHub Pages at **pgxlab.xyz** (`CNAME` is committed).
-Project microsites live at `<project>.pgxlab.xyz`; writeups at `pgxlab.xyz/writeup/`.
+Web projects live on project subdomains (e.g. `macroni.pgxlab.xyz`, `wingames.pgxlab.xyz`, `aria.pgxlab.xyz`); CLI/tool repos link directly to GitHub. Writeups live at `pgxlab.xyz/writeup/`.
 Full DNS, Pages and subdomain instructions: **[DEPLOY.md](DEPLOY.md)**.
 
 ## Editing notes

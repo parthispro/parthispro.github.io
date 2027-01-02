@@ -77,66 +77,64 @@ PROJECTS — https://pgxlab.xyz/projects/
    wheelchair-accessible routes, sensory room locations and live gate
    congestion updates.
    Source: https://github.com/parthispro/A.R.I.A-Accessibility-Routing-Intelligent-Administration-FIFA-World-Cup-2026
-   Live:   https://a-r-i-a-accessibility-routing.onrender.com/
+   Live:   https://aria.pgxlab.xyz/
 
 2. Breathe-Better
    Tags: Python, Air quality, API, Render
    Urban air-quality assistant — real-time CPCB AQI, pollutant breakdowns,
    age-specific health guidance and atmospheric dispersion metrics for any city.
    Source: https://github.com/parthispro/Breathe-Better
-   Live:   https://breathe-better-ylbb.onrender.com/
+   Live:   https://breathe.pgxlab.xyz/
 
 3. Auto-Doc Engine
    Tags: Python, LLM, CTF tooling, Open source
    Clinical CTF writeup synthesis from raw terminal telemetry — ingests GDB,
    Burp, nmap and OSINT logs and turns them into Markdown, HTML or PDF writeups.
    Source: https://github.com/parthispro/Auto-Doc-Engine
-
 4. AI-Driven Scam Pattern Recognition — IIT Delhi
    Tags: Rust, Python, AI / ML, Hackathon
    Sub-350ms real-time UPI fraud interception via strict sequential gating.
    IIT Delhi Hackathon submission, 2026.
    Source: https://github.com/parthispro/AI-Driven-Scam-Pattern-Recognition-IIT-D
-
 5. Mechanics-Simulator
    Tags: HTML, Physics, Simulation
    Inclined-plane physics simulator — adjust angle, mass and friction
    coefficients to explore the critical-angle slide condition.
    Source: https://github.com/parthispro/Mechanics-Simulator
-   Live:   https://parthispro.github.io/Mechanics-Simulator/
+   Live:   https://mechanics.pgxlab.xyz/
 
 6. OPENCV-Fire-Detection-Model
    Tags: Python, OpenCV, Computer vision
    Python · OpenCV · real-time fire detection via color and motion analysis,
    built for automated surveillance and safety.
    Source: https://github.com/parthispro/OPENCV-Fire-Detection-Model
-
 7. old-win-games
    Tags: TypeScript, Web, Retro
    An attempt to bring old Windows games back to the browser — classic games,
    rebuilt for the web.
    Source: https://github.com/parthispro/old-win-games
-   Live:   https://parthispro.github.io/old-win-games/
+   Live:   https://wingames.pgxlab.xyz/
 
 8. CPU-Process-Scheduling-Simulator
    Tags: C, Systems, Simulator
    Self-coded CPU scheduler in C — my first systems project, shipped for
    Windows and Linux (Wine).
    Source: https://github.com/parthispro/CPU-Process-Scheduling-Simulator
-
 9. Secret-Santa-Shi
    Tags: JavaScript, Web app, Experiment
    A Secret Santa game built as an experiment in a new back-end and design model.
    Source: https://github.com/parthispro/Secret-Santa-Shi
-
+   Live:   https://macroni.pgxlab.xyz/
 10. SIH-26160
     Tags: Hackathon, SIH 2026, Repo soon
     SIH 2026 project — repository is not public yet.
 
 11. EDSV — Encrypted Deduplicated Secure Vault
-    Tags: Security, Encryption, Deduplication, Private · WIP
-    Encrypted, deduplicated secure vault — currently private and in progress.
-
+    Tags: Python, Security, Encryption, Deduplication
+    A simple command-line encrypted vault that stores duplicate files only once —
+    SHA-256 deduplication with Fernet encryption and restore support.
+    Source: https://github.com/parthispro/EDSV-Encrypted-Deduplicated-Secure-Vault
+ 
 ================================================================================
 WRITEUPS — https://pgxlab.xyz/writeup/
 ================================================================================

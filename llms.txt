@@ -13,17 +13,17 @@ Key facts: CTFtime 2026 (Aug–Dec 2026) overall rating place #425 with 205.026 
 
 ## Projects
 
-- [A.R.I.A — Accessibility Routing Intelligent Administration](https://github.com/parthispro/A.R.I.A-Accessibility-Routing-Intelligent-Administration-FIFA-World-Cup-2026): AI-powered accessibility copilot for the 2026 FIFA World Cup — wheelchair-accessible routes, sensory room locations, live gate congestion. FastAPI. [Live app](https://a-r-i-a-accessibility-routing.onrender.com/)
-- [Breathe-Better](https://github.com/parthispro/Breathe-Better): Urban air-quality assistant — real-time CPCB AQI, pollutant breakdowns, age-specific health guidance, atmospheric dispersion metrics. Python. [Live app](https://breathe-better-ylbb.onrender.com/)
+- [A.R.I.A — Accessibility Routing Intelligent Administration](https://github.com/parthispro/A.R.I.A-Accessibility-Routing-Intelligent-Administration-FIFA-World-Cup-2026): AI-powered accessibility copilot for the 2026 FIFA World Cup — wheelchair-accessible routes, sensory room locations, live gate congestion. FastAPI. [Live app](https://aria.pgxlab.xyz/)
+- [Breathe-Better](https://github.com/parthispro/Breathe-Better): Urban air-quality assistant — real-time CPCB AQI, pollutant breakdowns, age-specific health guidance, atmospheric dispersion metrics. Python. [Live app](https://breathe.pgxlab.xyz/)
 - [Auto-Doc Engine](https://github.com/parthispro/Auto-Doc-Engine): Clinical CTF writeup synthesis from raw terminal telemetry (GDB, Burp, nmap, OSINT logs) to Markdown, HTML or PDF. Python.
 - [AI-Driven Scam Pattern Recognition — IIT Delhi](https://github.com/parthispro/AI-Driven-Scam-Pattern-Recognition-IIT-D): Sub-350ms real-time UPI fraud interception via strict sequential gating. IIT Delhi Hackathon 2026. Rust, Python.
-- [Mechanics-Simulator](https://github.com/parthispro/Mechanics-Simulator): Inclined-plane physics simulator — angle, mass, friction, critical-angle slide condition. HTML. [Live demo](https://parthispro.github.io/Mechanics-Simulator/)
+- [Mechanics-Simulator](https://github.com/parthispro/Mechanics-Simulator): Inclined-plane physics simulator — angle, mass, friction, critical-angle slide condition. HTML. [Live demo](https://mechanics.pgxlab.xyz/)
 - [OPENCV-Fire-Detection-Model](https://github.com/parthispro/OPENCV-Fire-Detection-Model): Real-time fire detection via color and motion analysis for automated surveillance and safety. Python, OpenCV.
-- [old-win-games](https://github.com/parthispro/old-win-games): An attempt to bring old Windows games back to the browser. TypeScript. [Live demo](https://parthispro.github.io/old-win-games/)
+- [old-win-games](https://github.com/parthispro/old-win-games): An attempt to bring old Windows games back to the browser. TypeScript. [Live demo](https://wingames.pgxlab.xyz/)
 - [CPU-Process-Scheduling-Simulator](https://github.com/parthispro/CPU-Process-Scheduling-Simulator): Self-coded CPU scheduler in C for Windows and Linux (Wine). C.
-- [Secret-Santa-Shi](https://github.com/parthispro/Secret-Santa-Shi): A Secret Santa web game built as an experiment in a new back-end and design model. JavaScript.
+- [Secret-Santa-Shi](https://github.com/parthispro/Secret-Santa-Shi): A Secret Santa web game built as an experiment in a new back-end and design model. JavaScript. [Live site](https://macroni.pgxlab.xyz/)
 - SIH-26160: SIH 2026 project — repository not public yet.
-- EDSV — Encrypted Deduplicated Secure Vault: Encrypted, deduplicated secure vault — private and in progress.
+- EDSV — Encrypted Deduplicated Secure Vault: Simple command-line encrypted vault with SHA-256 deduplication and Fernet encryption. Python.
 
 ## Writeups
 

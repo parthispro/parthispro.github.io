@@ -7,11 +7,11 @@ This site is plain static HTML + CSS plus tiny same-origin vanilla JS (`site.js`
 | URL | Source in this repo | What it is |
 | --- | --- | --- |
 | `https://pgxlab.xyz/` | `index.html` | Home / whoami, profile, CTF results, contact |
-| `https://pgxlab.xyz/projects/` | `projects/index.html` | Project index (repo links + microsite slots) |
+| `https://pgxlab.xyz/projects/` | `projects/index.html` | Project index (repo links + project subdomain links) |
 | `https://pgxlab.xyz/writeup/` | `writeup/index.html` | Writeups index |
 | `https://pgxlab.xyz/writeup/<slug>/` | *(add later)* | Long-form writeup page |
 | `https://pgxlab.xyz/areeb/` | `areeb/index.html` | Memorial page for Areeb Sidiqqui |
-| `https://<project>.pgxlab.xyz/` | separate project site | Per-project microsite (e.g. `aria.pgxlab.xyz`) |
+| `https://<project>.pgxlab.xyz/` | separate project repo | Per-project deployment (see table below) |
 | `https://pgxlab.xyz/writeups/` | `writeups/index.html` | Redirect to `/writeup/` (legacy path) |
 | any missing URL | 404.html | Custom 404 page (GitHub Pages picks this up automatically) |
 | `https://pgxlab.xyz/sitemap.xml` | `sitemap.xml` | XML sitemap |
@@ -21,6 +21,48 @@ This site is plain static HTML + CSS plus tiny same-origin vanilla JS (`site.js`
 | `https://pgxlab.xyz/humans.txt` | `humans.txt` | Human-readable credits |
 | `https://pgxlab.xyz/.well-known/security.txt` | `.well-known/security.txt` | Security contact policy |
 | `https://pgxlab.xyz/webring/` | `webring/index.html` | Self-hosted H3ap Webring member index |
+
+## Project subdomains
+
+Every deployed web project gets its own subdomain instead of living at `https://pgxlab.xyz/<repo>/` (legacy GitHub Pages path). Each deployed project repo carries its own `CNAME` file (plus `.nojekyll` and either a landing page or an existing static site). **All project DNS records are `CNAME` → `parthispro.github.io`.**
+
+| Project | Subdomain | GitHub repo | What the subdomain serves | DNS record |
+| --- | --- | --- | --- | --- |
+| A.R.I.A | `aria.pgxlab.xyz` | `parthispro/A.R.I.A-Accessibility-Routing-Intelligent-Administration-FIFA-World-Cup-2026` | Redirects to the Render live app | `CNAME aria parthispro.github.io` |
+| Breathe-Better | `breathe.pgxlab.xyz` | `parthispro/Breathe-Better` | Redirects to the Render live app | `CNAME breathe parthispro.github.io` |
+| Mechanics-Simulator | `mechanics.pgxlab.xyz` | `parthispro/Mechanics-Simulator` | Existing static simulator | `CNAME mechanics parthispro.github.io` |
+| old-win-games | `wingames.pgxlab.xyz` | `parthispro/old-win-games` | Existing Vite-built game | `CNAME wingames parthispro.github.io` |
+| Secret-Santa-Shi (Macroni) | `macroni.pgxlab.xyz` | `parthispro/Secret-Santa-Shi` | Existing Secret Santa gift site | `CNAME macroni parthispro.github.io` |
+
+> Only actual web deployments get a project subdomain. CLI / tool repos (`Auto-Doc-Engine`, `AI-Driven-Scam-Pattern-Recognition-IIT-D`, `OPENCV-Fire-Detection-Model`, `CPU-Process-Scheduling-Simulator`, `EDSV-Encrypted-Deduplicated-Secure-Vault`, `CTF-Writeups`) stay linked as GitHub source/archive only, with no Pages site or subdomain.
+
+> Legacy paths like `https://pgxlab.xyz/Mechanics-Simulator/` or `https://pgxlab.xyz/Secret-Santa-Shi/` are replaced by the subdomains above. The old path continues to work only as long as the project repo has no custom domain.
+
+### Enabling each project site (GitHub Pages)
+
+For every project repo in the table, after pushing the commits that add `CNAME` + `index.html`/`.nojekyll` (or `public/CNAME` for `old-win-games`):
+
+1. Add the DNS `CNAME` record from the table at the `pgxlab.xyz` registrar pointing to `parthispro.github.io`.
+2. GitHub → project repo → **Settings → Pages**:
+   - **Source:** Deploy from a branch → `main` → `/ (root)` → Save.
+   - **Custom domain:** enter the project subdomain (e.g. `mechanics.pgxlab.xyz`) → Save.
+   - Wait for the DNS check to turn green, then tick **Enforce HTTPS**.
+   - For `old-win-games`, the site uses **GitHub Actions** (`deploy.yml`), not branch deployment; its build now sets `VITE_BASE="/"` and copies `public/CNAME` into the published artifact. Set the custom domain to `wingames.pgxlab.xyz` there too.
+3. First HTTPS certificate can take a few minutes after DNS propagates; `http://` works immediately once Pages is configured.
+4. `macroni.pgxlab.xyz` is already configured on `Secret-Santa-Shi`; enable **Enforce HTTPS** once its certificate is green.
+
+All five project subdomains above already have GitHub Pages enabled on their repos (`A.R.I.A-…`, `Breathe-Better`, `Mechanics-Simulator`, `old-win-games`, `Secret-Santa-Shi`).
+
+### Optional GitHub CLI setup
+
+Once your shell is authenticated with `gh auth login`, this creates/updates the Pages site and sets the custom domain (run after pushing the project repos; DNS must already point at GitHub Pages for the domain check):
+
+```sh
+gh api --method POST repos/parthispro/<repo>/pages \
+  -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/'
+gh api --method PUT repos/parthispro/<repo>/pages \
+  -f cname=<subdomain>.pgxlab.xyz
+```
 
 ## 1. Main site on GitHub Pages + apex domain
 
@@ -48,39 +90,17 @@ This repo is `parthispro/parthispro.github.io`, a GitHub *user site*, so it is s
 
 ## 2. Project microsites on `<project>.pgxlab.xyz`
 
-**Important GitHub Pages limitation:** one Pages site = one custom domain, and Pages only serves static files. So each project subdomain needs its own repo + its own Pages site + its own `CNAME` file. You cannot serve `aria.pgxlab.xyz` and `fire.pgxlab.xyz` from this repo.
+**Important GitHub Pages limitation:** one Pages site = one custom domain, and Pages only serves static files. So each project subdomain needs its own repo + its own Pages site + its own `CNAME` file. You cannot serve `aria.pgxlab.xyz` and `mechanics.pgxlab.xyz` from this portfolio repo.
 
-Per project:
-
-1. Create a repo for the project site, e.g. `parthispro/aria-site`, with the static files at the root of the branch/folder you will publish (or the `gh-pages` branch).
-2. Add a file named `CNAME` at that site's root containing only the subdomain:
-   ```
-   aria.pgxlab.xyz
-   ```
-3. In the project repo: **Settings → Pages** → deploy from your chosen branch/folder, then set **Custom domain** to `aria.pgxlab.xyz`.
-4. In your DNS dashboard add one record:
-   | Type | Name / Host | Value |
-   | --- | --- | --- |
-   | `CNAME` | `aria` | `parthispro.github.io` |
-5. Wait for the DNS check in Pages settings, then enable **Enforce HTTPS**.
-6. Repeat for every project (`fire.pgxlab.xyz`, …). Each subdomain = one repo + one Pages site + one DNS `CNAME` record.
-7. In `projects/index.html`, turn the placeholder into a real link:
-   ```html
-   <!-- before -->
-   <span class="micro">microsite · <b>aria.pgxlab.xyz</b></span>
-   <!-- after -->
-   <a class="micro" href="https://aria.pgxlab.xyz">microsite · <b>aria.pgxlab.xyz</b> ↗</a>
-   ```
-
-If a project is a **live backend** (fastapi, etc.), GitHub Pages can't run it — Pages serves static files only. Host the app somewhere that gives you a hostname (Render, Fly.io, Railway, a VPS…), then point the `aria` subdomain at that service using the DNS record it gives you.
+For an app that needs a backend (FastAPI, etc.), GitHub Pages can't run it. `aria.pgxlab.xyz` and `breathe.pgxlab.xyz` currently host a static redirect to their Render apps; if you later move them fully to Render custom domains, point those DNS records at Render's target instead and add the custom domain in Render.
 
 ### Easier option for many subdomains
 
 If per-subdomain repos feel heavy, move DNS for `pgxlab.xyz` to a provider that manages subdomains per project more smoothly:
 
-- **Cloudflare Pages** (free): connect this repo as a Pages project and attach `pgxlab.xyz`; create a separate Pages project per project microsite and attach `aria.pgxlab.xyz`, etc. Certificates are automatic. (Check their current wildcard-domain support if you eventually want one project answering every `*.pgxlab.xyz`.)
+- **Cloudflare Pages** (free): connect this repo as a Pages project and attach `pgxlab.xyz`; create a separate Pages project per project microsite and attach `aria.pgxlab.xyz`, etc. Certificates are automatic.
 - **Netlify / Vercel** (free tiers): same idea — each project is a site with its own custom domain, and DNS stays simple `CNAME` records to the platform.
-- **One box + reverse proxy**: a single VPS with Nginx/Caddy can route `aria.pgxlab.xyz` → local port 8001, `fire.pgxlab.xyz` → 8002, etc. More control, but now you maintain a server.
+- **One box + reverse proxy**: a single VPS with Nginx/Caddy can route `aria.pgxlab.xyz` → local port 8001, etc. More control, but now you maintain a server.
 
 ## 3. Local preview
 
@@ -93,9 +113,9 @@ python3 -m http.server 8000
 
 ## 4. Adding content
 
-- **New project:** copy a `<li class="card">…</li>` block in `projects/index.html`, update the `01—11` range, `// 11 entries` meta, tags, repo link, and microsite slot. Add the subdomain site as described above.
+- **New project:** copy a `<li class="card">…</li>` block in `projects/index.html`, update the `01—11` range, `// 11 entries` meta, tags, repo link, and project subdomain. Add the project repo's own `CNAME`, `.nojekyll` and landing `index.html` as described above.
 - **New writeup:** copy a card in `writeup/index.html` and update the counters. For a full writeup page create `writeup/<slug>/index.html` reusing the same header/footer and `/styles.css`; the page lives at `pgxlab.xyz/writeup/<slug>/`.
-- **Keep the CSP intact:** every page carries the strict meta CSP (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; …`). Keep CSS in `/styles.css` and JS in `/site.js` + `/webring/` — no inline `style="…"`, no inline `<script>`, no external fonts or third-party images — or the browser will block it. The footer pop effect works on any page that includes `<script src="/site.js" defer></script>`, and the webring strip on any page with `<div class="h3ap-strip"></div>` plus `<script src="/webring/ring.js" defer></script>` before `</body>`. (`webring/index.html` and `webring/go.html` are standalone copied pages with their own inline code and no meta CSP.)
+- **Keep the CSP intact:** every page carries the strict meta CSP (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; …`). Keep CSS in `/styles.css` and JS in `/site.js` + `/webring/` — no inline `style="…"`, no inline `<script>`, no external fonts or third-party images — or the browser will block it. The footer pop effect works on any page that includes `<script src="/site.js" defer></script>`, and the webring strip on any page with `<div class="h3ap-strip"></div>` plus `<script src="/webring/ring.js" defer></script>` before `</body>`. (`webring/index.html` and `webring/go.html` are standalone copied pages with their own inline code and no meta CSP.) Project subdomain pages are separate static sites and may carry their own local styles.
 - **Certifications:** add real certificate cards inside the `#certifications` section of `index.html` (replace the `.pending-slot` placeholder when ready).
 - **Background / memorial art:** the site background lives in `styles.css` (`body::before`) and uses `assets/bg-red-sakura.webp`. The `/areeb/` page overrides it with `assets/areeb-hill.webp` and places `assets/areeb-guy.png` on the hill. The footer tombstone in every page links to `/areeb/` and shows the tooltip `in memory of` on hover/focus. `assets/sakura-petal.svg` is the falling-petal sprite used by `site.js`; petals respect `prefers-reduced-motion`.
 - **LLM / AI files:** after adding projects, writeups or certifications, update `llms.txt`, `llms-full.txt` and the `lastmod` dates in `sitemap.xml`. New writeup pages (e.g. `/writeup/<slug>/`) should also be added to `sitemap.xml`.
