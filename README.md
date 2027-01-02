@@ -5,9 +5,10 @@ Static HTML + CSS with two tiny same-origin vanilla JS files (footer pop animati
 
 ## Pages
 
-- `/` — whoami: hero, profile, CTF results (Aug–Dec 2026, 12 events), certifications (being added), contact
+- `/` — whoami: hero, profile, CTF results (Aug–Dec 2026, 12 events), featured certifications (full gallery under `/writeup/#certificates`), contact
 - `/projects/` — project index (11 projects) with repo links, live demos and the deploy map
-- `/writeup/` — vulnerability disclosure index (+ upcoming writeups slot)
+- `/writeup/` — vulnerability disclosures, 8 CTF writeups and 14-certificate gallery
+- `/writeup/<slug>/` — individual CTF writeup pages (8 static pages, matching site theme)
 - `/writeups/` — redirects to `/writeup/` (old path kept alive)
 - `/webring/` — self-hosted H3ap Webring member index (+ `go.html` prev/next redirector)
 - `/areeb/` — memorial page for Areeb Sidiqqui (linked from the tombstone button in every footer)
@@ -18,7 +19,9 @@ Static HTML + CSS with two tiny same-origin vanilla JS files (footer pop animati
 ```
 index.html            Home
 projects/index.html   Projects
-writeup/index.html    Writeups
+writeup/index.html    Writeups & certificates index
+writeup/<slug>/       Individual CTF writeup pages (+ solve.py attachment)
+writeup/certificates/ Certificate originals and WebP previews
 writeups/index.html   Redirect → /writeup/
 areeb/index.html      In memory of Areeb Sidiqqui
 404.html              Custom 404
@@ -69,7 +72,7 @@ Full DNS, Pages and subdomain instructions: **[DEPLOY.md](DEPLOY.md)**.
 - Every page has a strict meta CSP (`default-src 'self'; script-src 'self'; style-src 'self'; …`).
   Keep it that way: no inline `style=""`, no inline `<script>`, no external fonts/images.
   Scripts belong in `/site.js` and `/webring/` only (`ring.js` loads same-origin `members.js`).
-- Site background is the fixed `body::before` layer in `styles.css` (`assets/bg-red-sakura.webp` + readability gradient). The memorial page overrides it with `assets/areeb-hill.webp` and layers `assets/areeb-guy.png` on the hill.
+- Site background is the fixed `body::before` layer in `styles.css` (`assets/bg-red-sakura.webp` + readability gradient). On phones and tablets (`max-width:64rem` or portrait aspect) it is anchored `left top` so the red sakura tree stays visible instead of center-cropping to the dark grid. The memorial page overrides it with `assets/areeb-hill.webp` and layers `assets/areeb-guy.png` on the hill.
 - Every footer includes a small tombstone button (`.memorial-btn`) on the right with the hover/focus tooltip `in memory of`, linking to `/areeb/`.
 - Falling sakura petals are spawned by `site.js` (`.petal-field`) and settle on the top edges of solid boxes/cards; they respect `prefers-reduced-motion`, pause in hidden tabs, and clear on resize.
 - The footer wordmark pops automatically on scroll-in and on tap/click on every page that
@@ -78,4 +81,5 @@ Full DNS, Pages and subdomain instructions: **[DEPLOY.md](DEPLOY.md)**.
   scripts `/webring/ring.js` before `</body>`). Badges live in `webring/badges/`; the Pgx badge
   is stored as a crisp 88×31 PNG at `webring/badges/pgx.png`.
 - Layout is full-bleed on laptops and responsive on phones/tablets (no capped container width).
-- Add a project/writeup by duplicating a `<li class="card">` block and updating its counters.
+- Add a writeup/project card by duplicating a `<li class="card">` block and updating its counters.
+- CTF writeup pages and the certificate gallery are static HTML mirrored from `CTF-Writeups`; update the listings in `writeup/index.html`, the homepage `#certifications` section, `llms.txt`, `llms-full.txt` and `sitemap.xml` when the archive changes.

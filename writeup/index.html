@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>writeups // PGXLAB — Parth Gambhir</title>
-<meta name="description" content="Technical vulnerability disclosures and security writeups by Parth Gambhir — pgxlab.xyz/writeup/.">
+<meta name="description" content="Technical vulnerability disclosures, CTF writeups and certificates by Parth Gambhir — pgxlab.xyz/writeup/.">
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,8 +16,8 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-group">PGXLAB // WRITEUPS &nbsp;✦&nbsp; RESPONSIBLE DISCLOSURE &nbsp;✦&nbsp; BROKEN ACCESS CONTROL &nbsp;✦&nbsp; IOT / EMBEDDED &nbsp;✦&nbsp; PATCHED &amp; PUBLISHED &nbsp;✦&nbsp;</span>
-    <span class="ticker-group">PGXLAB // WRITEUPS &nbsp;✦&nbsp; RESPONSIBLE DISCLOSURE &nbsp;✦&nbsp; BROKEN ACCESS CONTROL &nbsp;✦&nbsp; IOT / EMBEDDED &nbsp;✦&nbsp; PATCHED &amp; PUBLISHED &nbsp;✦&nbsp;</span>
+    <span class="ticker-group">PGXLAB // WRITEUPS &amp; CERTIFICATES &nbsp;✦&nbsp; PGXLAB // WRITEUPS &amp; CERTIFICATES &nbsp;✦&nbsp;</span>
+    <span class="ticker-group">PGXLAB // WRITEUPS &amp; CERTIFICATES &nbsp;✦&nbsp; PGXLAB // WRITEUPS &amp; CERTIFICATES &nbsp;✦&nbsp;</span>
   </div>
 </div>
 
@@ -41,19 +41,25 @@
 <main id="main">
 
   <section class="page-head wrap">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> index // vulnerability disclosures</p>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> index // writeups &amp; certificates</p>
     <h1 class="page-title">Writeups<span class="red">.</span></h1>
-    <p class="page-sub">Technical vulnerability disclosures, newest first. Published under <strong>pgxlab.xyz/writeup/</strong> with patch notes linked in each repository.</p>
+    <p class="page-sub">Vulnerability disclosures, CTF writeups and certificates. Long-form CTF writeups live at <strong>pgxlab.xyz/writeup/&lt;slug&gt;/</strong> and are mirrored in the <a href="https://github.com/parthispro/CTF-Writeups" rel="noopener noreferrer">CTF-Writeups</a> archive.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="#disclosures">Disclosures</a>
+      <a class="btn" href="#ctf-writeups">CTF writeups</a>
+      <a class="btn" href="#certificates">Certificates</a>
+    </div>
   </section>
 
-  <section class="wrap" aria-labelledby="index-title">
-    <div class="sec-head">
-      <span class="sec-num">01—02</span>
-      <h2 class="sec-title" id="index-title">Index</h2>
-      <span class="sec-meta">// 2 entries</span>
-    </div>
+  <section class="block" id="disclosures" aria-labelledby="disclosures-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01—02</span>
+        <h2 class="sec-title" id="disclosures-title">Disclosures</h2>
+        <span class="sec-meta">// 2 entries</span>
+      </div>
 
-    <ol class="cards">
+      <ol class="cards">
       <li class="card">
         <span class="card-index" aria-hidden="true">01</span>
         <div class="card-body">
@@ -85,17 +91,333 @@
           </div>
         </div>
       </li>
-    </ol>
+      </ol>
+    </div>
+  </section>
 
-    <p class="note">Long-form writeups mirror to <code>pgxlab.xyz/writeup/&lt;slug&gt;/</code> as they are published. Until then, each entry links straight to its disclosure repository.</p>
-    <div class="pending-slot">
-      <span class="pending-plus" aria-hidden="true">+</span>
-      <div>
-        <h3>More writeups on the way</h3>
-        <p>New disclosures and the <strong>CTF-Writeups</strong> archive will be added here as they are published.</p>
+  <section class="block" id="ctf-writeups" aria-labelledby="ctf-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03—10</span>
+        <h2 class="sec-title" id="ctf-title">CTF Writeups</h2>
+        <span class="sec-meta">// 8 entries</span>
+      </div>
+
+      <ol class="cards">
+      <li class="card">
+        <span class="card-index" aria-hidden="true">03</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">CruXipher 2026</span><span class="tag">OSINT</span><span class="tag">Astrometry</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/crux-tuff/">tuff — OSINT</a></h3>
+          <p class="card-desc">Astrometry and image-forensics OSINT: recover the cropped EXIF thumbnail, identify Alphard, and invert the horizon coordinates to locate a depot camera in Aberdeen.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/crux-tuff/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>crux-tuff</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">04</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">CSCTF 2026</span><span class="tag">Web</span><span class="tag">SQLi</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/csctf-operation-dawn/">Operation Dawn, Annex 07</a></h3>
+          <p class="card-desc">Time-based blind SQL injection reconstruction from raw nginx access logs — enumerating a 41-character secret entirely through response timing.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/csctf-operation-dawn/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>csctf-operation-dawn</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">05</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">CSCTF 2026</span><span class="tag">Web</span><span class="tag">WebSocket</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/csctf-inside-the-cordon/">Inside the Cordon</a></h3>
+          <p class="card-desc">Vicinity Wire / Cordon Seven — chaining the station session, PIN-check trust boundary, capability activation and WebSocket position spoofing to reach the protected room.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/csctf-inside-the-cordon/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>csctf-inside-the-cordon</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">06</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">CSCTF 2026</span><span class="tag">OSINT</span><span class="tag">Crypto</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/csctf-harvest/">HARVEST</a></h3>
+          <p class="card-desc">OSINT and classical crypto — cross-checking flight schedules and logistics against encrypted radio intercepts to disprove a cover story and recover the true cargo destination.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/csctf-harvest/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>csctf-harvest</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">07</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">IFSER CTF 2026</span><span class="tag">Forensics</span><span class="tag">RAID5</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/ifser-ev-nas-3/">ev-nas-3 — RAID5 Torn-Write Recovery</a></h3>
+          <p class="card-desc">Forensics and storage recovery — brute-forcing RAID5 geometry with strong oracles, mining the ext4 journal for a burned key, and rebuilding torn writes from parity. Includes solve.py.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/ifser-ev-nas-3/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>ifser-ev-nas-3</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">08</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">IFSER CTF 2026</span><span class="tag">Forensics</span><span class="tag">Transparency log</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/ifser-signed-but-which-original/">Signed, But Which Original?</a></h3>
+          <p class="card-desc">Choose the correct redacted derivative from a signed transparency-style log — filtering manifests by ancestry, action order and checkpoint constraints.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/ifser-signed-but-which-original/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>ifser-signed-but-which-original</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">09</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">IFSER CTF 2026</span><span class="tag">Forensics</span><span class="tag">OCI</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/ifser-the-image-that-forgot/">The Image That Forgot</a></h3>
+          <p class="card-desc">OCI image and lifecycle forensics — aligning migration events, platform manifests and runtime key versions, then decrypting the vault note that yields the incident token.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/ifser-the-image-that-forgot/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>ifser-the-image-that-forgot</b>/</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="card-index" aria-hidden="true">10</span>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">niteCTF 2026</span><span class="tag">OSINT</span><span class="tag">Geolocation</span><span class="tag tag-red">CTF writeup</span></div>
+          <h3 class="card-title"><a href="/writeup/nite-golden-leaf/">Golden Leaf</a></h3>
+          <p class="card-desc">Geolocation from street-level panoramas — narrowing mainland China to Fanshi County by reconciling storefront signage, hotel names, vehicle decals and a bridge.</p>
+          <div class="card-links">
+            <a class="btn btn-small btn-red" href="/writeup/nite-golden-leaf/">Read writeup <span aria-hidden="true">→</span></a>
+            <span class="micro">pgxlab.xyz/writeup/<b>nite-golden-leaf</b>/</span>
+          </div>
+        </div>
+      </li>
+      </ol>
+
+      <p class="note">Each writeup has a permanent page under <code>pgxlab.xyz/writeup/&lt;slug&gt;/</code>. Raw Markdown and attachments are preserved in the <a href="https://github.com/parthispro/CTF-Writeups" rel="noopener noreferrer">CTF-Writeups</a> repository.</p>
+    </div>
+  </section>
+
+  <section class="block" id="certificates" aria-labelledby="certificates-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">11—24</span>
+        <h2 class="sec-title" id="certificates-title">Certificates</h2>
+        <span class="sec-meta">// 14 credentials</span>
+      </div>
+
+      <ul class="cert-grid">
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/backdoorctf-2026.pdf" target="_blank" rel="noopener" aria-label="BackdoorCTF 2026 — Certificate of Participation — Open PDF">
+          <img src="/writeup/certificates/previews/backdoorctf-2026.webp" alt="BackdoorCTF 2026 Certificate of Participation for Parth Gambhir representing H3ap, overall team rank 89." width="1000" height="667" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/backdoorctf-2026.pdf" target="_blank" rel="noopener">BackdoorCTF 2026 — Certificate of Participation</a></h3>
+          <p class="cert-meta">H3ap · Overall team rank #89 · 19–20 Dec 2026 · InfoSecIITR</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/backdoorctf-2026.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/h7ctf-2026.png" target="_blank" rel="noopener" aria-label="H7CTF 2026 — Certificate of Participation — Open PNG">
+          <img src="/writeup/certificates/previews/h7ctf-2026.webp" alt="H7CTF 2026 Certificate of Participation presented to Parth Gambhir, certificate ID V225-U498-MWJH." width="1000" height="636" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PNG</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/h7ctf-2026.png" target="_blank" rel="noopener">H7CTF 2026 — Certificate of Participation</a></h3>
+          <p class="cert-meta">Parth Gambhir · Certificate ID V225-U498-MWJH · 26–27 Sep 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/h7ctf-2026.png" target="_blank" rel="noopener">Open PNG <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/allenhouse-appreciation.pdf" target="_blank" rel="noopener" aria-label="Allenhouse Public School — Certificate of Appreciation — Open PDF">
+          <img src="/writeup/certificates/previews/allenhouse-appreciation.webp" alt="Certificate of Appreciation from Allenhouse Public School, Ghaziabad, recognising Parth Gambhir with the Tech Titan Appreciation Award." width="707" height="1000" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">Appreciation</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/allenhouse-appreciation.pdf" target="_blank" rel="noopener">Allenhouse Public School — Certificate of Appreciation</a></h3>
+          <p class="cert-meta">Parth Gambhir · Tech Titan Appreciation Award · 27 Jun 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/allenhouse-appreciation.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/hackcosmic.png" target="_blank" rel="noopener" aria-label="HackCOSMIC — Certificate of Participation — Open PNG">
+          <img src="/writeup/certificates/previews/hackcosmic.webp" alt="HackCOSMIC Certificate of Participation for Parth Gambhir from Delhi Technical Campus as part of Team Byte Titans." width="598" height="409" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">Hackathon</span><span class="tag">PNG</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/hackcosmic.png" target="_blank" rel="noopener">HackCOSMIC — Certificate of Participation</a></h3>
+          <p class="cert-meta">Parth Gambhir · Team Byte Titans · Delhi Technical Campus</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/hackcosmic.png" target="_blank" rel="noopener">Open PNG <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/csctf-2026-total-warfare.pdf" target="_blank" rel="noopener" aria-label="CSCTF 2026: Total Warfare — Certificate of Achievement — Open PDF">
+          <img src="/writeup/certificates/previews/csctf-2026-total-warfare.webp" alt="CSCTF 2026 Total Warfare Certificate of Achievement for Parth Gambhir and team pgx, final standing 48th." width="1000" height="707" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/csctf-2026-total-warfare.pdf" target="_blank" rel="noopener">CSCTF 2026: Total Warfare — Certificate of Achievement</a></h3>
+          <p class="cert-meta">Team pgx · Final standing 48th · Certificate of Achievement</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/csctf-2026-total-warfare.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/idkthectf-2026-2nd-place.pdf" target="_blank" rel="noopener" aria-label="idktheCTF 2026 — 2nd Place Team Certificate — Open PDF">
+          <img src="/writeup/certificates/previews/idkthectf-2026-2nd-place.webp" alt="idktheCTF 2026 2nd Place Team Certificate awarded to H3ap, 26–28 December 2026." width="1000" height="707" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">2nd Place</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/idkthectf-2026-2nd-place.pdf" target="_blank" rel="noopener">idktheCTF 2026 — 2nd Place Team Certificate</a></h3>
+          <p class="cert-meta">H3ap · 2nd Place · 26–28 Dec 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/idkthectf-2026-2nd-place.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/lun4r-ctf-2026.jpg" target="_blank" rel="noopener" aria-label="LUN4R CTF 2026 — Certificate of Participation — Open JPG">
+          <img src="/writeup/certificates/previews/lun4r-ctf-2026.webp" alt="LUN4R CTF 2026 Certificate of Participation presented to Parth Gambhir." width="1000" height="667" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">JPG</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/lun4r-ctf-2026.jpg" target="_blank" rel="noopener">LUN4R CTF 2026 — Certificate of Participation</a></h3>
+          <p class="cert-meta">Parth Gambhir · LUN4R CTF 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/lun4r-ctf-2026.jpg" target="_blank" rel="noopener">Open JPG <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/mk26-manthan-kriti.pdf" target="_blank" rel="noopener" aria-label="MK26 (Manthan Kriti 2K26) — Certificate of Participation — Open PDF">
+          <img src="/writeup/certificates/previews/mk26-manthan-kriti.webp" alt="Manthan Kriti 2K26 Certificate of Participation awarded to Parth Gambhir by Delhi Technical Campus on 25 November 2026." width="1000" height="708" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">Hackathon</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/mk26-manthan-kriti.pdf" target="_blank" rel="noopener">MK26 (Manthan Kriti 2K26) — Certificate of Participation</a></h3>
+          <p class="cert-meta">Parth Gambhir · Delhi Technical Campus · 25 Nov 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/mk26-manthan-kriti.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/nitectf-2026.png" target="_blank" rel="noopener" aria-label="niteCTF 2026 — Certificate of Achievement — Open PNG">
+          <img src="/writeup/certificates/previews/nitectf-2026.webp" alt="niteCTF 2026 Certificate of Achievement awarded to pgx (H3ap), rank 152nd." width="1000" height="707" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PNG</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/nitectf-2026.png" target="_blank" rel="noopener">niteCTF 2026 — Certificate of Achievement</a></h3>
+          <p class="cert-meta">pgx (H3ap) · Rank 152nd · Cryptonite</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/nitectf-2026.png" target="_blank" rel="noopener">Open PNG <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/securinets-ctf-2026-quals.pdf" target="_blank" rel="noopener" aria-label="Securinets CTF 2026 Quals — Certificate of Participation — Open PDF">
+          <img src="/writeup/certificates/previews/securinets-ctf-2026-quals.webp" alt="Securinets CTF 2026 online qualifiers Certificate of Participation for pgx as a member of 404squad, overall rank 256." width="1000" height="708" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/securinets-ctf-2026-quals.pdf" target="_blank" rel="noopener">Securinets CTF 2026 Quals — Certificate of Participation</a></h3>
+          <p class="cert-meta">pgx · 404squad · Overall rank #256 · 17–18 Oct 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/securinets-ctf-2026-quals.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/raksham-ai-cybersecurity-hackathon.png" target="_blank" rel="noopener" aria-label="RAKSHAM — AI Cybersecurity Hackathon — Open PNG">
+          <img src="/writeup/certificates/previews/raksham-ai-cybersecurity-hackathon.webp" alt="Certificate of Participation for Parth Gambhir from Delhi Technical Campus as Team Route404 in the RAKSHAM AI Cybersecurity Hackathon organised by Indian Institute of Technology Delhi." width="598" height="409" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">Hackathon</span><span class="tag">PNG</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/raksham-ai-cybersecurity-hackathon.png" target="_blank" rel="noopener">RAKSHAM — AI Cybersecurity Hackathon</a></h3>
+          <p class="cert-meta">Parth Gambhir · Team Route404 · Delhi Technical Campus · IIT Delhi</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/raksham-ai-cybersecurity-hackathon.png" target="_blank" rel="noopener">Open PNG <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/tfc-ctf-2026.png" target="_blank" rel="noopener" aria-label="TFC CTF 2026 — Certificate of Participation — Open PNG">
+          <img src="/writeup/certificates/previews/tfc-ctf-2026.webp" alt="TFC CTF 26 Certificate of Participation presented to Parth Gambhir, Team 404squad, placed 172nd out of 1030 teams." width="1000" height="707" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PNG</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/tfc-ctf-2026.png" target="_blank" rel="noopener">TFC CTF 2026 — Certificate of Participation</a></h3>
+          <p class="cert-meta">Parth Gambhir · Team 404squad · Rank 172nd of 1030</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/tfc-ctf-2026.png" target="_blank" rel="noopener">Open PNG <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/z0d1ak-ctf-2026-404squad.pdf" target="_blank" rel="noopener" aria-label="z0d1ak CTF Qualifiers 2026 — 404squad — Open PDF">
+          <img src="/writeup/certificates/previews/z0d1ak-ctf-2026-404squad.webp" alt="z0d1ak CTF Qualifiers 2026 Certificate of Participation presented to 404squad, rank 75 of 1252." width="1000" height="708" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/z0d1ak-ctf-2026-404squad.pdf" target="_blank" rel="noopener">z0d1ak CTF Qualifiers 2026 — 404squad</a></h3>
+          <p class="cert-meta">404squad · Rank #75 of 1252 · 21–23 Aug 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/z0d1ak-ctf-2026-404squad.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="cert-card">
+        <a class="cert-thumb" href="/writeup/certificates/z0d1ak-ctf-2026-parth-gambhir.pdf" target="_blank" rel="noopener" aria-label="z0d1ak CTF Qualifiers 2026 — Parth Gambhir — Open PDF">
+          <img src="/writeup/certificates/previews/z0d1ak-ctf-2026-parth-gambhir.webp" alt="z0d1ak CTF Qualifiers 2026 Certificate of Participation presented to Parth Gambhir representing 404squad, rank 75 of 1252." width="1000" height="708" loading="lazy" decoding="async">
+        </a>
+        <div class="cert-body">
+          <div class="card-tags"><span class="tag">2026</span><span class="tag">CTF</span><span class="tag">PDF</span></div>
+          <h3 class="cert-title"><a href="/writeup/certificates/z0d1ak-ctf-2026-parth-gambhir.pdf" target="_blank" rel="noopener">z0d1ak CTF Qualifiers 2026 — Parth Gambhir</a></h3>
+          <p class="cert-meta">Parth Gambhir · 404squad · Rank #75 of 1252 · 21–23 Aug 2026</p>
+          <div class="cert-links">
+            <a class="btn btn-small btn-red" href="/writeup/certificates/z0d1ak-ctf-2026-parth-gambhir.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Archive note">
+    <div class="wrap">
+      <div class="pending-slot">
+        <span class="pending-plus" aria-hidden="true">+</span>
+        <div>
+          <h3>More writeups and certificates on the way</h3>
+          <p>New disclosures, CTF writeups and credentials will be added here as they are published. The complete raw archive lives in <a href="https://github.com/parthispro/CTF-Writeups" rel="noopener noreferrer">CTF-Writeups</a>.</p>
+        </div>
       </div>
     </div>
-    <!-- TODO: add https://github.com/parthispro/CTF-Writeups when it is ready to be listed. -->
   </section>
 
 </main>

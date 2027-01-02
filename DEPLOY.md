@@ -8,8 +8,9 @@ This site is plain static HTML + CSS plus tiny same-origin vanilla JS (`site.js`
 | --- | --- | --- |
 | `https://pgxlab.xyz/` | `index.html` | Home / whoami, profile, CTF results, contact |
 | `https://pgxlab.xyz/projects/` | `projects/index.html` | Project index (repo links + project subdomain links) |
-| `https://pgxlab.xyz/writeup/` | `writeup/index.html` | Writeups index |
-| `https://pgxlab.xyz/writeup/<slug>/` | *(add later)* | Long-form writeup page |
+| `https://pgxlab.xyz/writeup/` | `writeup/index.html` | Writeups, CTF writeups and certificates index |
+| `https://pgxlab.xyz/writeup/<slug>/` | `writeup/<slug>/index.html` | Long-form CTF writeup page (8 pages) |
+| `https://pgxlab.xyz/writeup/certificates/` | `writeup/certificates/` | Certificate originals + WebP gallery previews |
 | `https://pgxlab.xyz/areeb/` | `areeb/index.html` | Memorial page for Areeb Sidiqqui |
 | `https://<project>.pgxlab.xyz/` | separate project repo | Per-project deployment (see table below) |
 | `https://pgxlab.xyz/writeups/` | `writeups/index.html` | Redirect to `/writeup/` (legacy path) |
@@ -114,10 +115,10 @@ python3 -m http.server 8000
 ## 4. Adding content
 
 - **New project:** copy a `<li class="card">…</li>` block in `projects/index.html`, update the `01—11` range, `// 11 entries` meta, tags, repo link, and project subdomain. Add the project repo's own `CNAME`, `.nojekyll` and landing `index.html` as described above.
-- **New writeup:** copy a card in `writeup/index.html` and update the counters. For a full writeup page create `writeup/<slug>/index.html` reusing the same header/footer and `/styles.css`; the page lives at `pgxlab.xyz/writeup/<slug>/`.
+- **New writeup:** copy a card in `writeup/index.html` and update the counters. For a full writeup page create `writeup/<slug>/index.html` reusing the same header/footer and `/styles.css`; the page lives at `pgxlab.xyz/writeup/<slug>/`. Existing CTF writeups are mirrored from `CTF-Writeups` (`Writeups/`) into `writeup/<slug>/` with the same header, footer, ticker and `.prose` styles.
 - **Keep the CSP intact:** every page carries the strict meta CSP (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; …`). Keep CSS in `/styles.css` and JS in `/site.js` + `/webring/` — no inline `style="…"`, no inline `<script>`, no external fonts or third-party images — or the browser will block it. The footer pop effect works on any page that includes `<script src="/site.js" defer></script>`, and the webring strip on any page with `<div class="h3ap-strip"></div>` plus `<script src="/webring/ring.js" defer></script>` before `</body>`. (`webring/index.html` and `webring/go.html` are standalone copied pages with their own inline code and no meta CSP.) Project subdomain pages are separate static sites and may carry their own local styles.
-- **Certifications:** add real certificate cards inside the `#certifications` section of `index.html` (replace the `.pending-slot` placeholder when ready).
-- **Background / memorial art:** the site background lives in `styles.css` (`body::before`) and uses `assets/bg-red-sakura.webp`. The `/areeb/` page overrides it with `assets/areeb-hill.webp` and places `assets/areeb-guy.png` on the hill. The footer tombstone in every page links to `/areeb/` and shows the tooltip `in memory of` on hover/focus. `assets/sakura-petal.svg` is the falling-petal sprite used by `site.js`; petals respect `prefers-reduced-motion`.
+- **Certifications:** the 14 certificates from `CTF-Writeups/Certificates/` are stored under `writeup/certificates/` (originals + optimized WebP previews) and shown in the `#certifications` section of `index.html` (6 featured) and the full gallery at `writeup/index.html#certificates`. Replace or add cards in both places when the archive changes.
+- **Background / memorial art:** the site background lives in `styles.css` (`body::before`) and uses `assets/bg-red-sakura.webp`. On phones and tablets (`max-width:64rem` or portrait aspect) it is anchored `left top` so the sakura tree remains visible rather than being center-cropped to the dark grid. The `/areeb/` page overrides it with `assets/areeb-hill.webp` and places `assets/areeb-guy.png` on the hill. The footer tombstone in every page links to `/areeb/` and shows the tooltip `in memory of` on hover/focus. `assets/sakura-petal.svg` is the falling-petal sprite used by `site.js`; petals respect `prefers-reduced-motion`.
 - **LLM / AI files:** after adding projects, writeups or certifications, update `llms.txt`, `llms-full.txt` and the `lastmod` dates in `sitemap.xml`. New writeup pages (e.g. `/writeup/<slug>/`) should also be added to `sitemap.xml`.
 
 ## Files
@@ -125,7 +126,9 @@ python3 -m http.server 8000
 ```
 index.html            Home / whoami
 projects/index.html   Projects index
-writeup/index.html    Writeups index
+writeup/index.html    Writeups, CTF writeups & certificate gallery
+writeup/<slug>/       Individual CTF writeup pages (+ solve.py)
+writeup/certificates/ Originals + previews/ WebP gallery images
 writeups/index.html   Redirect to /writeup/
 areeb/index.html      Memorial page for Areeb Sidiqqui
 404.html              Custom 404

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>The Image That Forgot // PGXLAB — Parth Gambhir</title>
+<meta name="description" content="Reconstructing an OCI container lifecycle from events, manifests and layers, then searching AES-GCM vault notes with the correct associated data to recover the token.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="writeup-detail">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-group">PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp; PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp;</span>
+    <span class="ticker-group">PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp; PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp;</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="PGXLAB — home">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="44" height="44">
+      <span class="brand-text"><strong>PGXLAB</strong><small>Parth Gambhir</small></span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="/" data-n="01">whoami</a></li>
+        <li><a href="/projects/" data-n="02">projects</a></li>
+        <li><a href="/writeup/" aria-current="page" data-n="03">writeup</a></li>
+        <li><a class="ext" href="https://drive.google.com/file/d/1He-6WdiJnLaRIYStXpKo4rPoQ5F9SJ_7/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-n="04">resume</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <a href="/writeup/">writeup</a> // IFSER CTF 2026</p>
+    <h1 class="page-title">The Image That Forgot<span class="red">.</span></h1>
+    <div class="writeup-tags"><span class="tag">IFSER CTF 2026</span><span class="tag">Forensics</span><span class="tag">OCI</span><span class="tag tag-red">2 min read</span></div>
+    <p class="page-sub">Reconstructing an OCI container lifecycle from events, manifests and layers, then searching AES-GCM vault notes with the correct associated data to recover the token.</p>
+    <div class="hero-actions writeup-actions">
+      <a class="btn btn-red" href="/writeup/#ctf-writeups">All writeups <span aria-hidden="true">←</span></a>
+      <a class="btn" href="https://github.com/parthispro/CTF-Writeups" rel="noopener noreferrer">CTF-Writeups archive <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="wrap writeup-shell" aria-label="Writeup body">
+    <article class="prose">
+<p><strong>Challenge:</strong> Recover the incident token of the container instance that was serving <code>dispatch-ac1af5608a</code> at <code>2026-08-14T10:10:08.555+05:30</code>.</p>
+<p><strong>Flag format:</strong> <code>isfcr{...}</code></p>
+<h2>Artifacts</h2>
+<ul>
+<li><code>events.jsonl</code> — deployment / lifecycle events (activate, restart, migrate, rollback) and image tag digests with timestamps</li>
+<li><code>images.tar</code> — OCI image layout containing multi-arch indices, manifests, configs and layers for several service images (<code>dispatch</code>, <code>intake</code>, <code>relay</code>)</li>
+<li><code>vault.json</code> — 4 AES-256 keys + 203 encrypted notes (AES-256-GCM). Each note decrypts to a token when the correct associated data is supplied.</li>
+</ul>
+<h2>Goal Reconstruction</h2>
+<p>The problem statement gives the exact recipe that turns the recovered evidence into the flag:</p>
+<pre><code class="language-python">evidence = [event_id, manifest_digest, service_id, key_version, token]
+E        = json.dumps(evidence, ensure_ascii=True, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;ascii&quot;)
+key      = hashlib.scrypt(b&quot;isfcr-forensics\x00&quot; + E,
+                          salt=bytes.fromhex(&quot;8b57a161139a064a196625972f7e602d&quot;),
+                          n=131072, r=8, p=1, maxmem=2**28, dklen=32)
+flag     = AESGCM(key).decrypt(
+              bytes.fromhex(&quot;244cb048e982870d71f68dfe&quot;),
+              bytes.fromhex(&quot;02e462042292a430220d3959e46c379b7f96d44726c6c390338ed11b7ee9878875de07ad212f4dbbda1994c3e2574c&quot;),
+              b&quot;the-image-that-forgot&quot;)
+</code></pre>
+<p>We therefore need exactly these five ASCII strings, in that order.</p>
+<p>The associated data used to decrypt a vault note is the compact JSON list:</p>
+<pre><code class="language-json">[service_id, key_version, manifest_digest, event_id]
+</code></pre>
+<h2>Step 1 — Timeline Analysis</h2>
+<p>Convert every timestamp in <code>events.jsonl</code> to UTC. The target instant becomes:</p>
+<pre><code>2026-08-14 04:40:08.555 UTC
+</code></pre>
+<p>Relevant events for <code>service_id = "dispatch-ac1af5608a"</code> (sorted):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>UTC time</th>
+<th>Action</th>
+<th>event_id</th>
+<th>ref / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03:41:00</td>
+<td>activate</td>
+<td>deploy-cda2bd86ed</td>
+<td>dispatch:stable (arm64 node)</td>
+</tr>
+<tr>
+<td>03:56:28</td>
+<td>digest</td>
+<td>—</td>
+<td>dispatch:stable → sha256:30062144…</td>
+</tr>
+<tr>
+<td>03:56:28</td>
+<td>activate</td>
+<td>deploy-96e8ea44e4</td>
+<td>dispatch:stable</td>
+</tr>
+<tr>
+<td>04:06:35</td>
+<td>activate</td>
+<td>deploy-a19996566f</td>
+<td>explicit digest 6dae… (failed)</td>
+</tr>
+<tr>
+<td>04:16:07</td>
+<td>digest</td>
+<td>—</td>
+<td>dispatch:stable → sha256:6dae20c6…</td>
+</tr>
+<tr>
+<td>04:16:07</td>
+<td>activate</td>
+<td>deploy-6d1373b389</td>
+<td>dispatch:stable</td>
+</tr>
+<tr>
+<td>04:25:54</td>
+<td>rollback</td>
+<td>deploy-81aa644580</td>
+<td></td>
+</tr>
+<tr>
+<td>04:31:26</td>
+<td>digest</td>
+<td>—</td>
+<td>dispatch:stable → sha256:1e6f1acb…</td>
+</tr>
+<tr>
+<td><strong>04:36:41</strong></td>
+<td><strong>migrate</strong></td>
+<td><strong>deploy-9d1a1fd93d</strong></td>
+<td>node-3dfc02, linux/amd64</td>
+</tr>
+<tr>
+<td>04:38:01</td>
+<td>activate</td>
+<td>deploy-ac1c2df5f4</td>
+<td>explicit digest 1e6f… (failed)</td>
+</tr>
+<tr>
+<td>04:41:54</td>
+<td>restart</td>
+<td>deploy-3c62515105</td>
+<td></td>
+</tr>
+<tr>
+<td>04:45:19</td>
+<td>activate</td>
+<td>deploy-ed789bd9a3</td>
+<td>dispatch:stable</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 04:40 the last event that <strong>started</strong> an instance is the migrate <code>deploy-9d1a1fd93d</code>.<br>
+A migrate creates a new container instance on the destination node; therefore:</p>
+<pre><code>event_id   = &quot;deploy-9d1a1fd93d&quot;
+service_id = &quot;dispatch-ac1af5608a&quot;
+</code></pre>
+<p>The platform of the destination node is <code>linux/amd64</code>, so we need the amd64 platform-specific manifest of the image that was running after the rollback.</p>
+<h2>Step 2 — Identifying the Image Manifest</h2>
+<p>Tag updates for <code>dispatch:stable</code>:</p>
+<ul>
+<li>03:56 → <code>sha256:30062144e4a7cfc95730fe76cfe8d3a9ccb20434dfee8d8c55c8e7349227981a</code></li>
+<li>04:16 → <code>sha256:6dae20c68ea334e1ab8742dfac59f415e7b9382dc26e0645e8c81e2465a1ccde</code></li>
+<li>04:31 → <code>sha256:1e6f1acb63734a7aa5517033359313700b712a6b586710fb5af38a2de21f295d</code></li>
+</ul>
+<p>The rollback at 04:25 reverts the service to the previous successful image (the 3006… index).<br>
+The subsequent tag update and its activate both fail, so the migrated instance still runs the 3006… image.</p>
+<p>The amd64 manifest inside that index is:</p>
+<pre><code>sha256:154d6f1fa75464d02b6245a4e536f6efb187af4bf7266aff8ac9e2e21d4538f8
+</code></pre>
+<h2>Step 3 — Recovering key_version and Token</h2>
+<p>Vault notes are AES-256-GCM.<br>
+Nonce = 12 bytes, ciphertext‖tag = remaining bytes of the <code>data</code> field.<br>
+AAD = compact JSON of <code>[service_id, key_version, manifest_digest, event_id]</code>.</p>
+<p>Four candidate key_versions appear inside the image layers for this service:</p>
+<pre><code>key-3de4b6b00b
+key-90a623d0c2
+key-e52be7cc57
+key-2757e9964c
+</code></pre>
+<p>Brute-forcing the small Cartesian product (event × key_version × candidate manifests × 4 vault keys) yields a unique successful decryption for the combination we already selected:</p>
+<pre><code>key_version     = &quot;key-e52be7cc57&quot;
+manifest_digest = &quot;sha256:154d6f1fa75464d02b6245a4e536f6efb187af4bf7266aff8ac9e2e21d4538f8&quot;
+event_id        = &quot;deploy-9d1a1fd93d&quot;
+→ token         = &quot;e411af706f77101364ccdf6b0cb59e75eb8b3cc34342a94c&quot;
+</code></pre>
+<p>(The other combinations either fail to decrypt any note or produce a token that does not unlock the final flag.)</p>
+<h2>Step 4 — Flag Derivation</h2>
+<pre><code class="language-python">evidence = [
+    &quot;deploy-9d1a1fd93d&quot;,
+    &quot;sha256:154d6f1fa75464d02b6245a4e536f6efb187af4bf7266aff8ac9e2e21d4538f8&quot;,
+    &quot;dispatch-ac1af5608a&quot;,
+    &quot;key-e52be7cc57&quot;,
+    &quot;e411af706f77101364ccdf6b0cb59e75eb8b3cc34342a94c&quot;
+]
+
+E = json.dumps(evidence, ensure_ascii=True, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;ascii&quot;)
+# E == b'[&quot;deploy-9d1a1fd93d&quot;,&quot;sha256:154d6f1fa75464d02b6245a4e536f6efb187af4bf7266aff8ac9e2e21d4538f8&quot;,&quot;dispatch-ac1af5608a&quot;,&quot;key-e52be7cc57&quot;,&quot;e411af706f77101364ccdf6b0cb59e75eb8b3cc34342a94c&quot;]'
+
+key = hashlib.scrypt(
+    b&quot;isfcr-forensics\x00&quot; + E,
+    salt=bytes.fromhex(&quot;8b57a161139a064a196625972f7e602d&quot;),
+    n=131072, r=8, p=1, maxmem=2**28, dklen=32
+)
+
+flag = AESGCM(key).decrypt(
+    bytes.fromhex(&quot;244cb048e982870d71f68dfe&quot;),
+    bytes.fromhex(&quot;02e462042292a430220d3959e46c379b7f96d44726c6c390338ed11b7ee9878875de07ad212f4dbbda1994c3e2574c&quot;),
+    b&quot;the-image-that-forgot&quot;
+)
+# → b'isfcr{57cfd556fca281af64d920ef}'
+</code></pre>
+<h2>Flag</h2>
+<pre><code>isfcr{57cfd556fca281af64d920ef}
+</code></pre>
+<h2>Notes / Lessons</h2>
+<ul>
+<li>Always normalise timestamps to a single timezone before ordering events.</li>
+<li>“The event that started the instance” for a migrated container is the migrate event itself.</li>
+<li>Rollback reverts the running image; later failed activates do not change it.</li>
+<li>The key_version used in the AAD is the runtime key_version (found in <code>.state</code> or service configuration), not necessarily the one baked into every layer of the image.</li>
+<li>Exhaustive search over the tiny candidate space is feasible and definitive once the correct event and platform-specific manifest are known.</li>
+</ul>
+    </article>
+    <div class="writeup-end">
+      <a class="btn btn-small" href="/writeup/">← Back to writeups</a>
+      <a class="btn btn-small" href="/writeup/#certificates">Certificates</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand">PGXLAB<span>.</span></p>
+      <div class="foot-meta">
+        <p class="foot-copy">&ldquo;A long way to go.&rdquo; &mdash; Parth Gambhir</p>
+      </div>
+    </div>
+    <div class="foot-side">
+      <ul class="foot-nav" aria-label="Footer">
+        <li><a href="/">whoami</a></li>
+        <li><a href="/projects/">projects</a></li>
+        <li><a href="/writeup/">writeup</a></li>
+        <li><a href="https://github.com/parthispro" rel="me noopener noreferrer">github</a></li>
+      </ul>
+      <a class="memorial-btn" href="/areeb/" aria-label="In memory of Areeb Sidiqqui">
+        <img src="/assets/areeb-tombstone.png" alt="" width="25" height="30">
+        <span class="memorial-tip" role="tooltip">in memory of</span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap foot-ring">
+    <div class="h3ap-ring">
+      <div class="h3ap-heading">Cool people &amp; cool stuff <b>// H3ap Webring</b></div>
+      <div class="h3ap-strip"></div>
+      <nav class="h3ap-nav" aria-label="The H3ap Webring">
+        <a href="/webring/go.html?from=pgxlab.xyz&amp;to=prev">&larr; Previous</a>
+        <a href="/webring/">The H3ap Webring</a>
+        <a href="/webring/go.html?from=pgxlab.xyz&amp;to=next">Next &rarr;</a>
+      </nav>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">PGXLAB</p>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/webring/ring.js" defer></script>
+</body>
+</html>

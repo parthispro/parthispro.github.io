@@ -1,7 +1,7 @@
 # PGXLAB — Parth Gambhir
 # Full plain-text site content for LLM / AI-agent ingestion.
 # Source: https://pgxlab.xyz/
-# Last updated: 2026-12-31
+# Last updated: 2027-01-02
 
 ================================================================================
 IDENTITY
@@ -64,8 +64,25 @@ Rank | Event                                               | CTF points | Rating
 CERTIFICATIONS
 ================================================================================
 
-Certifications are being added. Security certifications and credentials will be
-listed at https://pgxlab.xyz/ as they are earned and verified.
+Certificates — https://pgxlab.xyz/writeup/#certificates
+
+14 certificates archived in a web gallery (previews plus original PDF/PNG/JPG):
+  - BackdoorCTF 2026 — Certificate of Participation (H3ap, overall team rank #89)
+  - H7CTF 2026 — Certificate of Participation (Parth Gambhir)
+  - Allenhouse Public School — Certificate of Appreciation (Tech Titan Appreciation Award)
+  - HackCOSMIC — Certificate of Participation (Parth Gambhir, Team Byte Titans)
+  - CSCTF 2026: Total Warfare — Certificate of Achievement (team pgx, final standing 48th)
+  - idktheCTF 2026 — 2nd Place Team Certificate (H3ap)
+  - LUN4R CTF 2026 — Certificate of Participation (Parth Gambhir)
+  - MK26 / Manthan Kriti 2K26 — Certificate of Participation (Parth Gambhir)
+  - niteCTF 2026 — Certificate of Achievement (pgx / H3ap, rank 152nd)
+  - Securinets CTF 2026 Quals — Certificate of Participation (pgx, 404squad, overall rank #256)
+  - RAKSHAM — AI Cybersecurity Hackathon (Parth Gambhir, Team Route404)
+  - TFC CTF 2026 — Certificate of Participation (Parth Gambhir, Team 404squad, rank 172nd)
+  - z0d1ak CTF Qualifiers 2026 — Certificate of Participation (404squad, rank #75)
+  - z0d1ak CTF Qualifiers 2026 — Certificate of Participation (Parth Gambhir, 404squad, rank #75)
+
+Original archive: https://github.com/parthispro/CTF-Writeups
 
 ================================================================================
 PROJECTS — https://pgxlab.xyz/projects/
@@ -151,8 +168,55 @@ WRITEUPS — https://pgxlab.xyz/writeup/
    management system. Patched and published in the repository.
    Source: https://github.com/parthispro/Bat-Bms-vulnerability-analysis
 
-Upcoming: More writeups and the CTF-Writeups archive are being added.
-(https://github.com/parthispro/CTF-Writeups)
+CTF WRITEUPS — https://pgxlab.xyz/writeup/#ctf-writeups
+
+3. tuff — OSINT — https://pgxlab.xyz/writeup/crux-tuff/
+   Event: CruXipher 2026 · Category: OSINT / Astrometry
+   Astrometry and image-forensics OSINT: recover the cropped EXIF thumbnail,
+   plate-solve the night sky and invert horizon coordinates to locate a depot
+   camera in Aberdeen.
+
+4. Operation Dawn, Annex 07 — https://pgxlab.xyz/writeup/csctf-operation-dawn/
+   Event: CSCTF 2026 · Category: Web / SQLi
+   Time-based blind SQL injection reconstruction from raw nginx access logs.
+
+5. Inside the Cordon — https://pgxlab.xyz/writeup/csctf-inside-the-cordon/
+   Event: CSCTF 2026 · Category: Web / WebSocket
+   Vicinity Wire / Cordon Seven — session cookie, PIN-check trust boundary,
+   capability activation and WebSocket room join to recover the clearance token.
+
+6. HARVEST — https://pgxlab.xyz/writeup/csctf-harvest/
+   Event: CSCTF 2026 · Category: OSINT / Crypto
+   Disproving a Telegram disinformation claim using recovered squadron
+   documents and two encrypted radio intercepts.
+
+7. ev-nas-3 — RAID5 Torn-Write Recovery — https://pgxlab.xyz/writeup/ifser-ev-nas-3/
+   Event: IFSER CTF 2026 · Category: Forensics / RAID
+   Rebuilding RAID5 geometry without a superblock, recovering journaled ext4
+   keys and decrypting AES-GCM records from data chunks and parity. Includes solve.py.
+
+8. Signed, But Which Original? — https://pgxlab.xyz/writeup/ifser-signed-but-which-original/
+   Event: IFSER CTF 2026 · Category: Forensics / Transparency Logs
+   Choosing the one derivative that satisfies case.json from a signed
+   transparency-style log and manifest ancestry.
+
+9. The Image That Forgot — https://pgxlab.xyz/writeup/ifser-the-image-that-forgot/
+   Event: IFSER CTF 2026 · Category: Forensics / OCI
+   Reconstructing an OCI container lifecycle from events, manifests, layers and
+   AES-GCM vault notes.
+
+10. Golden Leaf — https://pgxlab.xyz/writeup/nite-golden-leaf/
+    Event: niteCTF 2026 · Category: OSINT / Geolocation
+    Tracing street-level panoramas from license plates, rooftop signs and a
+    bridge to a specific commercial block on Xiangyang South Road.
+
+CERTIFICATES — https://pgxlab.xyz/writeup/#certificates
+
+14 certificates archived in a web gallery — CTF participation, placements and
+appreciation awards. See the Certifications section above for the full list.
+
+ARCHIVE — https://github.com/parthispro/CTF-Writeups
+Raw Markdown, attachments and certificate originals.
 
 ================================================================================
 IN MEMORY OF AREEB

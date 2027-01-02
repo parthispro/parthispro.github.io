@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ev-nas-3 — RAID5 Torn-Write Recovery // PGXLAB — Parth Gambhir</title>
+<meta name="description" content="Rebuilding a RAID5 geometry with no superblock, recovering a journaled ext4 key and decrypting AES-GCM records from data chunks and parity after a mid-write power loss.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="writeup-detail">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-group">PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp; PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp;</span>
+    <span class="ticker-group">PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp; PGXLAB // CTF WRITEUP // IFSER CTF 2026 &nbsp;✦&nbsp;</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="PGXLAB — home">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="44" height="44">
+      <span class="brand-text"><strong>PGXLAB</strong><small>Parth Gambhir</small></span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="/" data-n="01">whoami</a></li>
+        <li><a href="/projects/" data-n="02">projects</a></li>
+        <li><a href="/writeup/" aria-current="page" data-n="03">writeup</a></li>
+        <li><a class="ext" href="https://drive.google.com/file/d/1He-6WdiJnLaRIYStXpKo4rPoQ5F9SJ_7/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-n="04">resume</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <a href="/writeup/">writeup</a> // IFSER CTF 2026</p>
+    <h1 class="page-title">ev-nas-3 — RAID5 Torn-Write Recovery<span class="red">.</span></h1>
+    <div class="writeup-tags"><span class="tag">IFSER CTF 2026</span><span class="tag">Forensics</span><span class="tag">RAID5</span><span class="tag tag-red">7 min read</span></div>
+    <p class="page-sub">Rebuilding a RAID5 geometry with no superblock, recovering a journaled ext4 key and decrypting AES-GCM records from data chunks and parity after a mid-write power loss.</p>
+    <div class="hero-actions writeup-actions">
+      <a class="btn btn-red" href="/writeup/#ctf-writeups">All writeups <span aria-hidden="true">←</span></a>
+      <a class="btn" href="https://github.com/parthispro/CTF-Writeups" rel="noopener noreferrer">CTF-Writeups archive <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-small" href="/writeup/ifser-ev-nas-3/solve.py" download>solve.py <span aria-hidden="true">↓</span></a>
+        <span class="micro">Python recovery script</span>
+    </div>
+  </section>
+
+  <section class="wrap writeup-shell" aria-label="Writeup body">
+    <article class="prose">
+<p><strong>Category:</strong> Forensics / storage<br>
+<strong>Given:</strong> <code>bay0.img</code>, <code>bay1.img</code>, <code>bay2.img</code> (17 MiB each, raw, no metadata)<br>
+<strong>Goal:</strong> rebuild enough of the array to recover the custody token from a sealed report whose write job never finished<br>
+<strong>Flag:</strong> <code>isfcr{p4r1ty_n3v3r_l13s_wr1t3_h0l3_r3m3mb3rs}</code></p>
+<hr>
+<h2>TL;DR</h2>
+<ol>
+<li>Three raw images with no RAID superblock. Everything looks like noise, but XOR of the three disks is zero on most blocks, so it is RAID5.</li>
+<li>Brute-forcing geometry with a weak check (ext4 magic) gives dozens of false positives. A strong check (<code>e2fsck</code>/<code>debugfs</code>) plus reasoning about specific stripes pins it down: <strong>left-symmetric, 32 KiB chunk, 1 MiB data offset, disk order bay1, bay2, bay0</strong>.</li>
+<li>The filesystem is ext4 with <code>data=journal</code>. A staging script wrote six AES-GCM records in place, and power died mid-write.</li>
+<li>The sealing key was "burn-after-read", but the journal still holds copies. Pick the right one via the <code>key_id</code> in the intent file (there is a decoy).</li>
+<li>Records 0, 2, 4 landed on data chunks. Records 1 and 5 exist only in <strong>parity</strong> (RAID5 write hole). Record 3 is the hard one: the data chunk is stale, the parity is fresh but carries a 1-bit error.</li>
+<li>Decrypting <code>parity XOR record4</code> with the AES-CTR keystream yields near-perfect plaintext. One bit is wrong (<code>isfar{</code> instead of <code>isfcr{</code>). Fixing it and re-sealing reproduces the SHA-256 in the intent file exactly, which proves the flag.</li>
+</ol>
+<hr>
+<h2>1. First look</h2>
+<pre><code>$ ls -l
+-rw-r--r-- 17825792 bay0.img   (same for bay1, bay2)
+$ file bay*.img
+bay0.img: data
+</code></pre>
+<ul>
+<li>Byte entropy is ~7.95 bits/byte on the first and last 1 MiB of each disk. Only about 600 of 4352 4 KiB blocks per disk are non-zero.</li>
+<li>A per-block XOR of the three disks is all-zero on 3794 of 4352 blocks. That is the RAID5 fingerprint (data ^ data ^ parity = 0).</li>
+<li>The first 1 MiB (blocks 0-255) is random filler and does not obey parity. This is the member-device header area, so the <strong>data offset is 1 MiB</strong>.</li>
+</ul>
+<h2>2. Recovering the geometry</h2>
+<p>Unknowns: chunk size, parity layout (left/right, symmetric/asymmetric), disk order. The offset was already known.</p>
+<p><strong>First attempt: ext4 magic.</strong> I assembled every combination and checked for <code>0xEF53</code> at byte 1080. This produced about 200 "hits", because stripe 0 looks the same under most layouts. The magic only lives in stripe 0, so it cannot discriminate. A useless oracle looks like progress, so do not trust it.</p>
+<p><strong>Second attempt: <code>e2fsck -fn</code> error counts.</strong> Better, but still ambiguous. The lowest-error candidates failed on the journal, so something past stripe 0 was wrong.</p>
+<p><strong>What actually worked: reasoning about specific stripes.</strong></p>
+<ul>
+<li>Plaintext regions begin and end on multiples of 8 rows (4 KiB each), so the <strong>chunk is 32 KiB</strong>.</li>
+<li>Superblock: present on bay0 and bay1 at row 0, zero on bay2 at that offset. Since XOR cancels it on the parity disk and bay2 differs, bay2 holds data or parity, while bay1 holds the first data chunk.</li>
+<li>Journal superblock (<code>c0 3b 39 98 00 00 00 04</code>) at fs block 11: on bay0 and bay2, with bay1 zero. So the second data chunk of stripe 0 is one of those and the other is parity.</li>
+<li>Inode table (fs block 37, from the flex_bg group descriptor: bitmap 5, inode bitmap 21, inode table 37): sits in stripe 2, identical on bay1 and bay2, bay0 zero.</li>
+<li>A plaintext region at stripe 71 shows bay0 and bay2 printable, bay1 not, so bay1 is parity there.</li>
+</ul>
+<p>These facts are satisfied by <strong>left-symmetric with D0=bay1, D1=bay2, D2=bay0</strong>. <code>e2fsck -fn</code> then reports a clean filesystem (31/512 inodes, 1209/8192 blocks used).</p>
+<pre><code>parity(s)      = D[2 - (s mod 3)]
+data order     = D[(p+1) mod 3], D[(p+2) mod 3]     (symmetric)
+</code></pre>
+<h2>3. What is on the filesystem</h2>
+<pre><code>/stage      README.txt  isfc-stage.py  stage.log  job-0007.intent  payload.bin (196608 B)
+/backup     nightly-0311.tar (131072 B, plaintext log, red herring)
+/etc        nas.conf
+/docs       intake-notes.txt  tail-note.txt   (filler)
+</code></pre>
+<p>Key facts from the files:</p>
+<ul>
+<li><code>nas.conf</code>: ext4 on md0, <strong><code>data=journal</code></strong>, RAID5, <strong>"write-intent bitmap: none (perf)"</strong>.</li>
+<li><code>README.txt</code>: the keyslot at <code>/stage/.keyslot</code> is burn-after-read, and "Do NOT keep sealing keys anywhere on this box".</li>
+<li><code>isfc-stage.py</code>:</li>
+<li>key delivered via keyslot (<code>KSLT</code>, version, job, 32-byte key, CRC32), then <code>unlink</code>ed</li>
+<li>payload sealed as <strong>six independent 32 KiB records</strong>: <code>nonce(12) | ciphertext | tag(16)</code>, with <code>nonce = job(8) || idx(4)</code> and <code>aad = "payload.bin|job|idx"</code></li>
+<li><strong>intent file</strong> written first, holding the SHA-256 of every sealed record</li>
+<li>records written <strong>in place, all at once (queue depth = 6)</strong>, directly onto <code>payload.bin</code></li>
+<li><code>stage.log</code>: job 7's keyslot was regenerated by an operator ("previous slot discarded"). That implies two job-7 keys exist.</li>
+<li><code>job-0007.intent</code>: gives <code>key_id = b5125b19a47d9d61</code> and the six record hashes.</li>
+</ul>
+<p>Record size equals chunk size (32 KiB) and <code>payload.bin</code> is contiguous (fs blocks 1160-1207), so <strong>record i maps to logical chunk 145+i</strong>. Each record is exactly one chunk in one stripe.</p>
+<h2>4. The key</h2>
+<p>Because of <code>data=journal</code>, the keyslot's data block was journaled and its content survives. Carving <code>KSLT</code> blobs from the assembled volume and validating the CRC:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>fs block</th>
+<th>job</th>
+<th>key_id</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>5</td>
+<td><code>c44b43c950a294df</code></td>
+<td>old</td>
+</tr>
+<tr>
+<td>19</td>
+<td>6</td>
+<td><code>772f2715dbe1362b</code></td>
+<td>old</td>
+</tr>
+<tr>
+<td>26</td>
+<td>7</td>
+<td><code>9ec7c8a0d41d0324</code></td>
+<td><strong>decoy</strong> (discarded by operator)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>7</td>
+<td><code>b5125b19a47d9d61</code></td>
+<td><strong>matches intent file</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The intent file's <code>key_id</code> is the tiebreaker; both job-7 slots have valid CRCs.</p>
+<h2>5. Classifying the six records</h2>
+<p>Compare each stored record to the intent hashes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>rec</th>
+<th>stored data chunk</th>
+<th>matches intent?</th>
+<th>recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>job 7</td>
+<td>yes</td>
+<td>read directly</td>
+</tr>
+<tr>
+<td>1</td>
+<td>job 6 (stale)</td>
+<td>no</td>
+<td><code>parity ^ rec2</code> matches intent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>job 7</td>
+<td>yes</td>
+<td>read directly</td>
+</tr>
+<tr>
+<td>3</td>
+<td>job 6 (stale)</td>
+<td>no</td>
+<td><strong>see section 6</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>job 7</td>
+<td>yes</td>
+<td>read directly</td>
+</tr>
+<tr>
+<td>5</td>
+<td>job 6 (stale)</td>
+<td>no</td>
+<td><code>parity ^ other chunk</code> matches intent</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the RAID5 <strong>write hole</strong> in practice: parity was updated, the data chunk was not. Because there was no write-intent bitmap, nothing marked these stripes dirty.</p>
+<p>Decrypting with the job-7 key gives the report. The fragments:</p>
+<ul>
+<li>part 1: <code>the custody token is split in 3 shards ... concatenate shard 1, 2, 3 in numeric order, no separators</code></li>
+<li>part 2: <code>shard 3/3 = h0l3_r3m3mb3rs}</code></li>
+<li>part 6: <code>shard 2/3 = v3r_l13s_wr1t3_</code></li>
+<li>part 4 (record 3): shard 1 is missing, so it is the lost record.</li>
+</ul>
+<h2>6. Record 3, the real challenge</h2>
+<p>Record 3 is in stripe 74 (data on bay2), and record 4 shares the stripe (data on bay0). Stored data is stale and <code>parity ^ record4</code> fails the hash.</p>
+<p><strong>Trap 1: the stale record.</strong> The stale job-6 copy decrypts with the job-6 key and contains <code>shard 1/3 = isfcr{st4l3_d4t</code>. Tempting. But job 6's records 1 and 5 hold shards <code>_n0t_th3_wr1t3}</code> and <code>4_1s_st4l3_d4t4</code>, which are <em>different</em> from job 7's. Job 6's token is a decoy: <code>isfcr{st4l3_d4t4_1s_st4l3_d4t4_n0t_th3_wr1t3}</code>. Submitting it would be wrong.</p>
+<p><strong>Trap 2: misreading parity as stale.</strong> I initially concluded parity was stale because <code>bay1 ^ bay2</code> begins with the job-6 nonce. That is not evidence: the nonce prefix of <code>parity ^ record4</code> is identical whether the parity is new (<code>7|3 ^ 7|4</code>) or old (<code>6|3 ^ 6|4</code>), since the job bytes cancel. It proved nothing.</p>
+<p><strong>What settles it: the keystream.</strong> AES-GCM ciphertext is plaintext XOR an AES-CTR keystream (counter starts at 2 after J0). I have the key and nonce, so I can decrypt any candidate <em>without</em> a valid tag:</p>
+<pre><code class="language-python">ks = b&quot;&quot;.join(AES_ECB(key).enc(nonce + (j+2).to_bytes(4,&quot;big&quot;)) for j in range(nblocks))
+pt = body ^ ks
+</code></pre>
+<p>Applying this to <code>parity ^ record4</code> gives 100% printable text in all 64 sectors, with every log line matching the expected format. So the parity chunk <strong>is</strong> fresh, and only the tag check fails. The one anomalous line:</p>
+<pre><code>[custody-token] shard 1/3 = isfar{p4r1ty_n3
+</code></pre>
+<p><code>isfar</code> should be <code>isfcr</code>. The ciphertext byte at record offset 8876 is <code>0xb1</code> and should be <code>0xb3</code>: a <strong>single flipped bit</strong> in the parity chunk, which is why the SHA-256 failed.</p>
+<p><strong>Proof, not a guess.</strong> Patch the plaintext byte (<code>a</code> to <code>c</code>), re-seal with AES-GCM using key <code>b5125b19...</code>, <code>nonce = 7|3</code>, <code>aad = "payload.bin|7|3"</code>, and hash the result:</p>
+<pre><code>sha256(resealed record 3) == intent.records[3]   -&gt; True
+</code></pre>
+<p>The re-sealed record differs from the parity-derived one in exactly that one byte. The tag is also recomputed correctly, confirming the plaintext is exact.</p>
+<h2>7. Flag</h2>
+<pre><code>shard 1  isfcr{p4r1ty_n3
+shard 2  v3r_l13s_wr1t3_
+shard 3  h0l3_r3m3mb3rs}
+</code></pre>
+<p><strong><code>isfcr{p4r1ty_n3v3r_l13s_wr1t3_h0l3_r3m3mb3rs}</code></strong> ("parity never lies, write hole remembers")</p>
+<hr>
+<h2>Reproducing</h2>
+<p><code>solve.py</code> (attached) assembles the array, finds the right keyslot by <code>key_id</code>, recovers every record from either the data chunk or parity, and keystream-decrypts them. Run <code>python3 solve.py &lt;dir-with-images&gt;</code>. It prints all three shards; shard 1 appears as <code>isfar{...}</code> because the script deliberately does not "fix" bit-rot. The single-byte correction and the intent-hash check are described in section 6.</p>
+<h2>Pitfalls I hit</h2>
+<ul>
+<li><strong>Weak oracle.</strong> ext4 magic at byte 1080 matched ~200 configurations. Always use an oracle that depends on the whole structure (<code>e2fsck</code>, inode/extent sanity).</li>
+<li><strong>Assumed disk order.</strong> My first "obvious" order (bay2, bay0, bay1) produced valid inodes but broken directories. The stripe-by-stripe reasoning in section 2 is what found the right one.</li>
+<li><strong>Decoy key and decoy token.</strong> Two valid job-7 keyslots, and a complete job-6 token in the stale chunks. The intent file (<code>key_id</code>, record hashes) is the only authority; verify against it.</li>
+<li><strong>Concluding "stale" from a nonce prefix</strong> that is identical either way.</li>
+</ul>
+<h2>Lessons for the NAS operators</h2>
+<ul>
+<li>No write-intent bitmap meant torn stripes were undetectable and unrepairable by <code>md</code>.</li>
+<li><code>data=journal</code> preserved every "burned" keyslot, contradicting the README's own rule.</li>
+<li>Writing six records in place, all at once, guarantees a mix of old and new records after a power cut. Write to a temp file and <code>rename</code>, or journal the intent <em>and</em> a commit marker.</li>
+<li>Parity does not give integrity, only redundancy. A single flipped bit in a parity chunk silently corrupts reconstruction, which is why per-record hashes (the intent file) mattered.</li>
+</ul>
+    </article>
+    <div class="writeup-end">
+      <a class="btn btn-small" href="/writeup/">← Back to writeups</a>
+      <a class="btn btn-small" href="/writeup/#certificates">Certificates</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand">PGXLAB<span>.</span></p>
+      <div class="foot-meta">
+        <p class="foot-copy">&ldquo;A long way to go.&rdquo; &mdash; Parth Gambhir</p>
+      </div>
+    </div>
+    <div class="foot-side">
+      <ul class="foot-nav" aria-label="Footer">
+        <li><a href="/">whoami</a></li>
+        <li><a href="/projects/">projects</a></li>
+        <li><a href="/writeup/">writeup</a></li>
+        <li><a href="https://github.com/parthispro" rel="me noopener noreferrer">github</a></li>
+      </ul>
+      <a class="memorial-btn" href="/areeb/" aria-label="In memory of Areeb Sidiqqui">
+        <img src="/assets/areeb-tombstone.png" alt="" width="25" height="30">
+        <span class="memorial-tip" role="tooltip">in memory of</span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap foot-ring">
+    <div class="h3ap-ring">
+      <div class="h3ap-heading">Cool people &amp; cool stuff <b>// H3ap Webring</b></div>
+      <div class="h3ap-strip"></div>
+      <nav class="h3ap-nav" aria-label="The H3ap Webring">
+        <a href="/webring/go.html?from=pgxlab.xyz&amp;to=prev">&larr; Previous</a>
+        <a href="/webring/">The H3ap Webring</a>
+        <a href="/webring/go.html?from=pgxlab.xyz&amp;to=next">Next &rarr;</a>
+      </nav>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">PGXLAB</p>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/webring/ring.js" defer></script>
+</body>
+</html>

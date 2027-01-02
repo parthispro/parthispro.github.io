@@ -6,9 +6,9 @@ Key facts: CTFtime 2026 (Aug–Dec 2026) overall rating place #425 with 205.026 
 
 ## Pages
 
-- [whoami](https://pgxlab.xyz/): Profile, focus areas, CTF Results 2026 (12 events), contact. Certifications section is being added.
+- [whoami](https://pgxlab.xyz/): Profile, focus areas, CTF Results 2026 (12 events), contact. Certifications are archived under Writeups → Certificates.
 - [Projects](https://pgxlab.xyz/projects/): Index of 11 projects — live demos where deployed, source on GitHub.
-- [Writeups](https://pgxlab.xyz/writeup/): Vulnerability disclosures and patch notes.
+- [Writeups](https://pgxlab.xyz/writeup/): Vulnerability disclosures, 8 CTF writeups and 14 certificates. Writeups live at `pgxlab.xyz/writeup/<slug>/`.
 - [In memory of Areeb Sidiqqui](https://pgxlab.xyz/areeb/): A personal memorial page for a late friend and developer, linked from the footer tombstone on every page.
 
 ## Projects
@@ -25,11 +25,28 @@ Key facts: CTFtime 2026 (Aug–Dec 2026) overall rating place #425 with 205.026 
 - SIH-26160: SIH 2026 project — repository not public yet.
 - EDSV — Encrypted Deduplicated Secure Vault: Simple command-line encrypted vault with SHA-256 deduplication and Fernet encryption. Python.
 
-## Writeups
+## Writeups & certificates
+
+### Vulnerability disclosures
 
 - [CBSE Re-evaluation Portal — IDOR](https://github.com/parthispro/CBSE-Revaluation-payment-portal-patch): 2026 · broken access control · disclosed. Insecure direct object reference in the CBSE re-evaluation payment portal.
 - [Bat BMS — Remote Access & Shutdown](https://github.com/parthispro/Bat-Bms-vulnerability-analysis): 2026 · IoT / embedded · patched. Remote access and shutdown vulnerability in an embedded battery management system.
-- More writeups and the CTF-Writeups archive are coming soon.
+
+### CTF writeups
+
+- [tuff — OSINT](https://pgxlab.xyz/writeup/crux-tuff/): CruXipher 2026 · astrometry and image-forensics OSINT.
+- [Operation Dawn, Annex 07](https://pgxlab.xyz/writeup/csctf-operation-dawn/): CSCTF 2026 · time-based blind SQL injection reconstruction from nginx logs.
+- [Inside the Cordon](https://pgxlab.xyz/writeup/csctf-inside-the-cordon/): CSCTF 2026 · Web / WebSocket access path and capability replay.
+- [HARVEST](https://pgxlab.xyz/writeup/csctf-harvest/): CSCTF 2026 · OSINT and classical crypto.
+- [ev-nas-3 — RAID5 Torn-Write Recovery](https://pgxlab.xyz/writeup/ifser-ev-nas-3/): IFSER CTF 2026 · RAID5 geometry, ext4 journal keys and parity recovery.
+- [Signed, But Which Original?](https://pgxlab.xyz/writeup/ifser-signed-but-which-original/): IFSER CTF 2026 · signed transparency-style log ancestry.
+- [The Image That Forgot](https://pgxlab.xyz/writeup/ifser-the-image-that-forgot/): IFSER CTF 2026 · OCI lifecycle forensics and AES-GCM vault notes.
+- [Golden Leaf](https://pgxlab.xyz/writeup/nite-golden-leaf/): niteCTF 2026 · geolocation from street-level panoramas.
+
+### Certificates
+
+- 14 certificates archived at [pgxlab.xyz/writeup/#certificates](https://pgxlab.xyz/writeup/#certificates) — CTF participation, placements and appreciation awards from 2026.
+- Raw Markdown, attachments and certificate originals: [CTF-Writeups](https://github.com/parthispro/CTF-Writeups).
 
 ## Optional
 
